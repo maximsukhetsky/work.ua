@@ -8,7 +8,7 @@ Deliverables: a public repo and a deployment (Vercel). The repo's README explain
 
 - **Core:** React 19, TypeScript 6 (strict), Vite 8
 - **State and data:** Redux Toolkit + RTK Query
-- **Routing:** React Router v7 (library mode, `react-router` package)
+- **Routing:** React Router v8 (library mode, `react-router` package)
 - **Styling:** SCSS + CSS Modules (`*.module.scss`), classnames
 - **Code quality:** ESLint 10 (typescript-eslint type-checked, @eslint-react, jsx-a11y, simple-import-sort; `eslint-config-prettier` last), Prettier, stylelint
 - **Git hooks:** husky + lint-staged, commitlint (Conventional Commits)
