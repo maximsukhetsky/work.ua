@@ -90,6 +90,13 @@ Edge cases the UI has to handle: `logo`, `city` and `salary` can each be null; s
 3. Re-read a file right before editing it: it may have been changed by the user.
 4. If the task is ambiguous, ask before implementing.
 
+## Library Documentation (Context7)
+
+- Before writing code or config that uses a library API new to the codebase, or answering a question about a library, look up current docs with the Context7 MCP: `resolve-library-id`, then `query-docs`, one concept per query.
+- Pass the library version from `package.json`: training data may describe older APIs (e.g. `react-router-dom` imports, ESLint legacy `.eslintrc` config).
+- Don't call it for code that only reuses APIs already in the project, for general concepts, or for the project's own `pnpm` scripts.
+- If Context7 has no match or fails, say which API was not verified.
+
 ## Development Guidelines
 
 ### General
