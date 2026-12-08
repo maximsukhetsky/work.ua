@@ -1,0 +1,19 @@
+@use "styles/tokens/variables" as v;
+@use "styles/mixins/typography" as t;
+
+@layer globals {
+  body {
+    @include t.body;
+
+    font-family: v.$font-family;
+    color: v.$color-text;
+    background-color: v.$color-bg;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :focus-visible {
+    outline: 2px solid v.$color-link;
+    outline-offset: 2px;
+  }
+}
