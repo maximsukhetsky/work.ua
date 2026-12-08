@@ -4,7 +4,7 @@ A take-home test assignment: a job-vacancy search app built from a Figma design 
 
 ## Tech stack
 
-React 19, TypeScript 6, Vite 8, Redux Toolkit + RTK Query, React Router 7, SCSS + CSS Modules.
+React 19, TypeScript 6, Vite 8, Redux Toolkit + RTK Query, React Router 8, SCSS + CSS Modules.
 
 ## Getting started
 
