@@ -51,7 +51,7 @@ src/
 
 ## API Contract
 
-`VITE_API_BASE_URL` is a personal URL with an embedded access token; saved favorites are tied to it. Read it from env locally and in the deployment; never hardcode or commit it. No auth headers are needed, CORS is open, responses are UTF-8 JSON.
+`API_BASE_URL` is a personal URL with an embedded access token; saved favorites are tied to it. Read it from env locally and in the deployment; never hardcode or commit it. No auth headers are needed, CORS is open, responses are UTF-8 JSON.
 
 ```ts
 type Vacancy = {
@@ -133,7 +133,7 @@ Edge cases the UI has to handle: `logo`, `city` and `salary` can each be null; s
 - Favorite toggles update every cached copy of the vacancy (list and detail) with `updateQueryData`, with a rollback on error.
 - Search, filters and the current page live in the URL (search params), not in Redux.
 - Every request has loading, error and empty states. Handle `null` `logo`, `city` and `salary`.
-- Read the API base URL only from `import.meta.env.VITE_API_BASE_URL`. Never hardcode or commit it.
+- Read the API base URL only from `import.meta.env.API_BASE_URL` (exposed through `define` in `vite.config.ts`, since it has no `VITE_` prefix). Never hardcode or commit it.
 
 ### Constants
 

@@ -1,21 +1,30 @@
 import react from "@vitejs/plugin-react";
 import { resolve } from "node:path";
-import { defineConfig } from "vite";
+import { defineConfig, loadEnv } from "vite";
 
 // https://vite.dev/config/
-export default defineConfig({
-  plugins: [react()],
-  server: {
-    port: 3000,
-    // Fail instead of silently moving to 3001 when 3000 is busy
-    strictPort: true,
-  },
-  css: {
-    preprocessorOptions: {
-      scss: {
-        // Lets SCSS partials be loaded from src: @use "styles/tokens/variables" as v;
-        loadPaths: [resolve(import.meta.dirname, "src")],
+export default defineConfig(({ mode }) => {
+  // Load all .env vars (empty prefix), not only VITE_*, to read the unprefixed API_BASE_URL
+  const env = loadEnv(mode, import.meta.dirname, "");
+
+  return {
+    plugins: [react()],
+    // Expose only API_BASE_URL to the client, instead of widening envPrefix
+    define: {
+      "import.meta.env.API_BASE_URL": JSON.stringify(env.API_BASE_URL),
+    },
+    server: {
+      port: 3000,
+      // Fail instead of silently moving to 3001 when 3000 is busy
+      strictPort: true,
+    },
+    css: {
+      preprocessorOptions: {
+        scss: {
+          // Lets SCSS partials be loaded from src: @use "styles/tokens/variables" as v;
+          loadPaths: [resolve(import.meta.dirname, "src")],
+        },
       },
     },
-  },
+  };
 });
