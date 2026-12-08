@@ -1,0 +1,6 @@
+@use "styles/base/fonts";
+@use "styles/base/reset";
+@use "styles/base/globals";
+
+// Layer order: reset < globals < unlayered SCSS modules, regardless of CSS import order
+@layer reset, globals;

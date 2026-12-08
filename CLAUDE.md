@@ -45,7 +45,7 @@ src/
     index.scss        # the only global stylesheet entry
     tokens/           # SCSS variables (no CSS output)
     mixins/           # SCSS mixins and functions (no CSS output)
-    base/             # global CSS partials (reset in @layer reset)
+    base/             # global CSS partials, each in its cascade layer (reset, globals)
   test/               # test setup and renderWithProviders
 ```
 
@@ -103,7 +103,7 @@ Edge cases the UI has to handle: `logo`, `city` and `salary` can each be null; s
 ### Formatting and Imports
 
 - Prettier owns formatting (`.prettierrc.json`: semicolons, double quotes, `printWidth: 100`); don't hand-format against it.
-- Import order is enforced by ESLint (`simple-import-sort`), not Prettier; run `pnpm fix` or save in the editor. Imports form one block without blank lines: side-effect imports (e.g. `./styles/index.scss`) → `react` / `react-dom` → other packages → relative imports → `*.module.scss` last.
+- Import order is enforced by ESLint (`simple-import-sort`), not Prettier; run `pnpm fix` or save in the editor. Imports form one block without blank lines: other side-effect imports → `react` / `react-dom` → other packages → relative imports → styles always last: global stylesheets (`./styles/index.scss`), then `*.module.scss`.
 - Import types with `import type`, e.g. `import type { ReactNode } from "react"`, not `React.ReactNode`. TypeScript enforces this through `verbatimModuleSyntax`.
 
 ### React
@@ -151,10 +151,10 @@ Edge cases the UI has to handle: `logo`, `city` and `salary` can each be null; s
 - Shared partials are grouped by role inside `src/styles/`:
   - `tokens/`: variables only, no CSS output (`tokens/_variables.scss`).
   - `mixins/`: mixins and functions only, no CSS output (`mixins/_breakpoints.scss`, `mixins/_typography.scss`).
-  - `base/`: partials that output global CSS (`base/_reset.scss`).
+  - `base/`: partials that output global CSS (`base/_fonts.scss`, `base/_reset.scss`, `base/_globals.scss`). `index.scss` only declares the layer order and `@use`s them; it has no rules of its own.
 - `tokens/` and `mixins/` can be `@use`d from any module. `base/` is used only from `index.scss`; never from a module, or its CSS is duplicated in every chunk.
-- The reset in `base/_reset.scss` is wrapped in `@layer reset`, so any unlayered style (other global styles in `index.scss`, SCSS modules) overrides it regardless of import order or specificity. Only the reset goes into a layer.
-- `src/styles/index.scss` is the only global entry point, imported once in `src/main.tsx` before `App`.
+- Global styles live in cascade layers, declared in `index.scss` as `@layer reset, globals;`: the reset in `base/_reset.scss` is wrapped in `@layer reset`, the other global rules (`body`, `:focus-visible`, etc.) in `base/_globals.scss` in `@layer globals`. SCSS modules stay unlayered, so they override all global styles regardless of import order or specificity. Use only these two layers; never put module styles in a layer.
+- `src/styles/index.scss` is the only global entry point, imported once in `src/main.tsx`, after all other imports.
 - Use `@use` with fixed namespaces, never `@import`: `@use "styles/tokens/variables" as v;`, `@use "styles/mixins/breakpoints" as bp;`, `@use "styles/mixins/typography" as t;`. Paths resolve from `src/` (Vite `loadPaths`). Import each partial by its own path (no `_index.scss` barrels).
 - Create shared partials only when first needed.
 
@@ -167,6 +167,7 @@ Edge cases the UI has to handle: `logo`, `city` and `salary` can each be null; s
 - Use `@include bp.from(desktop) { ... }` for ≥ 1280px.
 - Never hardcode breakpoint widths in `@media`.
 - Wrap hover effects in `@include bp.hover { ... }` (`(hover: hover) and (pointer: fine)`), so they apply only on devices with a cursor. Base styles must show the final, usable state for touch devices; put any hover-only "collapsed" state inside the mixin too.
+- Wrap `transition` and `animation` in `@include bp.motion { ... }` (`prefers-reduced-motion: no-preference`), so motion is off for users who reduce it in the OS. Don't use `!important`.
 
 ### Accessibility
 

@@ -38,14 +38,16 @@ export default defineConfig([
       "simple-import-sort/imports": [
         "error",
         {
-          // One block, no blank lines: side effects → react → packages → relative → style modules
+          // One block, no blank lines: side effects → react → packages → relative → styles last
+          // (global stylesheets, then style modules)
           groups: [
             [
-              "^\\u0000",
+              "^\\u0000(?!.*\\.s?css$)",
               "^react(-dom)?(/.*)?\\u0000?$",
               "^@?\\w",
               "^",
               "^\\.",
+              "^\\u0000.+\\.s?css$",
               "^.+\\.module\\.s?css$",
             ],
           ],

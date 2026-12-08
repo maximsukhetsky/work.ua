@@ -1,0 +1,46 @@
+@use "sass:math";
+@use "styles/tokens/variables" as v;
+
+@function -line-height($size, $line-height) {
+  @if not $line-height or math.is-unitless($line-height) {
+    @return $line-height;
+  }
+
+  @if math.compatible($size, $line-height) {
+    @return math.div($line-height, $size);
+  }
+
+  @error "text(): line-height `#{$line-height}` must be unitless or use the same unit as font-size `#{$size}`.";
+}
+
+@mixin text($size, $line-height: null, $weight: null) {
+  font-size: $size;
+  line-height: -line-height($size, $line-height);
+  font-weight: $weight;
+}
+
+// Text styles from Figma that repeat across components.
+// One-off styles go through text() in the component module.
+@mixin heading {
+  @include text(28px, 34px, v.$font-weight-semibold);
+}
+
+@mixin title {
+  @include text(18px, 26px, v.$font-weight-semibold);
+}
+
+@mixin body {
+  @include text(16px, 24px, v.$font-weight-regular);
+}
+
+@mixin body-strong {
+  @include text(15px, 22px, v.$font-weight-semibold);
+}
+
+@mixin small {
+  @include text(14px, 22px, v.$font-weight-regular);
+}
+
+@mixin caption {
+  @include text(12px, 16px, v.$font-weight-regular);
+}
