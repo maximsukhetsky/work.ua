@@ -41,7 +41,8 @@ src/
   main.tsx            # entry point: init() mounts the app, imports styles/index.scss
   App.tsx             # root component
   api/                # RTK Query endpoints only (injectEndpoints per domain)
-  components/         # UI components, one folder per component (Name.tsx + Name.module.scss)
+  components/         # components in PascalCase group folders, one PascalCase folder each:
+                      # UI/Button/Button.tsx + Button.module.scss (+ Button.test.tsx)
   models/             # all types: entities, API params and responses (@models/vacancy, @models/city)
   constants/
     common.ts         # constants shared across modules
