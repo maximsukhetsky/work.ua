@@ -1,0 +1,39 @@
+@use "styles/tokens/variables" as v;
+@use "styles/mixins/typography" as t;
+@use "styles/mixins/breakpoints" as bp;
+
+.control {
+  @include t.body;
+
+  width: 44px;
+  height: 44px;
+  color: v.$color-text;
+  border: 1.5px solid transparent;
+  border-radius: 10px;
+
+  & svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  @include bp.motion {
+    transition: v.$transition;
+  }
+
+  @include bp.hover {
+    &:hover {
+      border-color: v.$color-border;
+    }
+  }
+
+  &[aria-current="page"] {
+    border-color: v.$color-text;
+    background-color: v.$color-surface;
+  }
+
+  &:disabled {
+    border-color: transparent;
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+}
