@@ -10,6 +10,8 @@ export default defineConfig(({ mode }) => {
 
   return {
     plugins: [react()],
+    // Resolve the aliases from compilerOptions.paths in tsconfig.app.json
+    resolve: { tsconfigPaths: true },
     // Expose only API_BASE_URL to the client, instead of widening envPrefix
     define: {
       "import.meta.env.API_BASE_URL": JSON.stringify(env.API_BASE_URL),
