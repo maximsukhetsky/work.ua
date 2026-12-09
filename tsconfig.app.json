@@ -16,6 +16,14 @@
     "noEmit": true,
     "jsx": "react-jsx",
 
+    /* Aliases, resolved by Vite through resolve.tsconfigPaths */
+    "paths": {
+      "@api": ["./src/api"],
+      "@api/*": ["./src/api/*"],
+      "@store": ["./src/store"],
+      "@store/*": ["./src/store/*"]
+    },
+
     /* Linting */
     "strict": true,
     "noUncheckedIndexedAccess": true,
