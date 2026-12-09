@@ -1,0 +1,47 @@
+@use "styles/tokens/variables" as v;
+@use "styles/mixins/typography" as t;
+@use "styles/mixins/breakpoints" as bp;
+
+.dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  left: 0;
+  z-index: 1;
+  max-height: 280px;
+  padding: 4px;
+  overflow-y: auto;
+  background-color: v.$color-surface;
+  border: 1px solid v.$color-border;
+  border-radius: 8px;
+  box-shadow: v.$shadow-elevated;
+}
+
+.option {
+  @include t.small;
+
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline-color: transparent;
+    box-shadow: inset 0 0 0 2px v.$color-link;
+  }
+
+  @include bp.hover {
+    &:hover {
+      background-color: v.$color-bg;
+    }
+  }
+
+  &--selected {
+    font-weight: v.$font-weight-semibold;
+  }
+
+  @include bp.motion {
+    transition:
+      background-color v.$transition,
+      box-shadow v.$transition;
+  }
+}

@@ -1,0 +1,70 @@
+@use "styles/tokens/variables" as v;
+@use "styles/mixins/typography" as t;
+@use "styles/mixins/breakpoints" as bp;
+
+.favorite-button {
+  color: v.$color-text;
+
+  @include bp.motion {
+    transition: v.$transition;
+  }
+
+  & svg {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+  }
+
+  // fill: none can't be animated, so the empty heart starts from a transparent fill
+  & path {
+    fill: transparent;
+
+    @include bp.motion {
+      transition: fill v.$transition;
+    }
+  }
+
+  // Icon only (vacancy card)
+  &--icon {
+    width: 40px;
+    min-height: 40px;
+
+    @include bp.hover {
+      &:hover {
+        color: v.$color-primary;
+      }
+    }
+  }
+
+  // Icon with text (vacancy page)
+  &--labeled {
+    @include t.body-strong;
+
+    gap: 8px;
+    padding: 10px 24px;
+    background-color: v.$color-surface;
+    border: 1px solid v.$color-border;
+    border-radius: 12px;
+
+    @include bp.hover {
+      &:hover {
+        border-color: v.$color-text-muted;
+      }
+    }
+  }
+
+  // Saved
+  &--active {
+    color: v.$color-primary;
+
+    & path {
+      fill: currentcolor;
+    }
+  }
+
+  // Saved, with text: .favorite-button--labeled.favorite-button--active
+  &--labeled#{&}--active {
+    background-color: v.$color-primary-bg;
+    border-color: v.$color-primary;
+  }
+}

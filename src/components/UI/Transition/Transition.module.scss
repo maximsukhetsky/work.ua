@@ -1,0 +1,32 @@
+@use "styles/tokens/variables" as v;
+@use "styles/mixins/breakpoints" as bp;
+
+// Stages in the order they apply (each later class wins):
+// mounted hidden → animates in; then animates out → unmounted
+.enter {
+  opacity: 0;
+  transform: translateY(-4px);
+}
+
+.enter-active {
+  opacity: 1;
+  transform: none;
+}
+
+.exit {
+  opacity: 1;
+}
+
+.exit-active {
+  opacity: 0;
+  transform: translateY(-4px);
+}
+
+.enter-active,
+.exit-active {
+  @include bp.motion {
+    transition:
+      opacity v.$transition,
+      transform v.$transition;
+  }
+}

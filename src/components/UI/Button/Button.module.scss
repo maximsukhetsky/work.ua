@@ -1,0 +1,7 @@
+// Base only: background, border and cursor are reset globally;
+// each usage (submit, pagination, favorite) adds its own look through className
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}

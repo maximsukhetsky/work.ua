@@ -1,3 +1,5 @@
+@use "sass:color";
+
 // Colors
 $color-text: #1f2c47;
 $color-text-muted: #6b7280;
@@ -7,11 +9,19 @@ $color-surface: #fff;
 $color-border: #adb8cc;
 $color-divider: #e5e7eb;
 $color-primary: #d81b60;
+$color-primary-bg: #fde7ef;
 $color-link: #0074ad;
 $color-hot-bg: #ffe8e0;
 $color-hot-text: #b03000;
 $color-closed-bg: #e5e7eb;
 $color-closed-text: #4b5563;
+
+// Letter logo backgrounds; the count must match LOGO_COLORS_COUNT in CompanyLogo
+$logo-colors: #0074ad, #00796b, #2e7d32, #7b1fa2, #ad1457, #c2410c;
+
+// Shadows
+// Floating surfaces above the page: dropdowns, popovers
+$shadow-elevated: 0 8px 24px color.change($color-text, $alpha: 0.12);
 
 // Typography
 $font-family:

@@ -1,0 +1,13 @@
+@use "styles/tokens/variables" as v;
+@use "styles/mixins/typography" as t;
+
+.tag {
+  @include t.small;
+
+  display: inline-flex;
+  padding: 4px 8px;
+  color: v.$color-text;
+  white-space: nowrap;
+  background-color: v.$color-bg;
+  border-radius: 50px;
+}

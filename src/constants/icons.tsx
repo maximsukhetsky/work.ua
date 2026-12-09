@@ -1,7 +1,7 @@
 export const searchSVG = (
   <svg
-    width="24"
-    height="24"
+    width="100%"
+    height="100%"
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
@@ -17,8 +17,8 @@ export const searchSVG = (
 
 export const angleDownSVG = (
   <svg
-    width="24"
-    height="24"
+    width="100%"
+    height="100%"
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
@@ -33,8 +33,8 @@ export const angleDownSVG = (
 
 export const mapPinSVG = (
   <svg
-    width="16"
-    height="16"
+    width="100%"
+    height="100%"
     viewBox="0 0 16 16"
     fill="none"
     stroke="currentColor"
@@ -50,8 +50,8 @@ export const mapPinSVG = (
 
 export const arrowLeftSVG = (
   <svg
-    width="24"
-    height="24"
+    width="100%"
+    height="100%"
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
@@ -67,8 +67,8 @@ export const arrowLeftSVG = (
 
 export const arrowRightSVG = (
   <svg
-    width="24"
-    height="24"
+    width="100%"
+    height="100%"
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
@@ -85,8 +85,8 @@ export const arrowRightSVG = (
 // The filled state (favorite) is styled from the parent module: `& path { fill: currentColor }`.
 export const heartSVG = (
   <svg
-    width="24"
-    height="24"
+    width="100%"
+    height="100%"
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
@@ -96,5 +96,21 @@ export const heartSVG = (
     aria-hidden="true"
   >
     <path d="M19 14C20.49 12.54 22 10.79 22 8.5C22 7.04131 21.4205 5.64236 20.3891 4.61091C19.3576 3.57946 17.9587 3 16.5 3C14.74 3 13.5 3.5 12 5C10.5 3.5 9.26 3 7.5 3C6.04131 3 4.64236 3.57946 3.61091 4.61091C2.57946 5.64236 2 7.04131 2 8.5C2 10.8 3.5 12.55 5 14L12 21L19 14Z" />
+  </svg>
+);
+
+export const checkSVG = (
+  <svg
+    width="100%"
+    height="100%"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="3"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M20 6L9 17L4 12" />
   </svg>
 );

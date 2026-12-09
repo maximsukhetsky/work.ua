@@ -1,0 +1,64 @@
+@use "styles/tokens/variables" as v;
+@use "styles/mixins/breakpoints" as bp;
+
+.checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  user-select: none;
+  cursor: pointer;
+
+  &:has(.input:disabled) {
+    cursor: default;
+    opacity: 0.5;
+  }
+}
+
+.input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.indicator {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  color: transparent;
+  background-color: v.$color-surface;
+  border: 1px solid v.$color-border;
+  border-radius: 5px;
+
+  & svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .input:checked + & {
+    color: v.$color-surface;
+    background-color: v.$color-primary;
+    border-color: v.$color-primary;
+  }
+
+  .input:focus-visible + & {
+    outline: 2px solid v.$color-link;
+    outline-offset: 2px;
+  }
+
+  @include bp.hover {
+    .checkbox:hover .input:not(:checked, :disabled) + & {
+      border-color: v.$color-text-muted;
+    }
+  }
+
+  @include bp.motion {
+    transition:
+      color v.$transition,
+      background-color v.$transition,
+      border-color v.$transition;
+  }
+}

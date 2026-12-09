@@ -1,0 +1,27 @@
+@use "styles/tokens/variables" as v;
+@use "styles/mixins/typography" as t;
+
+.badge {
+  display: inline-flex;
+  padding: 2px 10px;
+  white-space: nowrap;
+  border-radius: 50px;
+
+  &--sm {
+    @include t.text(13px, 16px);
+  }
+
+  &--md {
+    @include t.text(13px, 20px);
+  }
+
+  &--hot {
+    color: v.$color-hot-text;
+    background-color: v.$color-hot-bg;
+  }
+
+  &--closed {
+    color: v.$color-closed-text;
+    background-color: v.$color-closed-bg;
+  }
+}

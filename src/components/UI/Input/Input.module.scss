@@ -1,0 +1,28 @@
+@use "styles/tokens/variables" as v;
+@use "styles/mixins/typography" as t;
+@use "styles/mixins/breakpoints" as bp;
+
+.input {
+  @include t.small;
+
+  width: 100%;
+  padding: 10px 16px;
+  color: v.$color-text;
+  background-color: v.$color-surface;
+  border: 1px solid v.$color-border;
+  border-radius: 8px;
+
+  &::placeholder {
+    color: v.$color-text-muted;
+  }
+
+  @include bp.hover {
+    &:hover {
+      border-color: v.$color-text-muted;
+    }
+  }
+
+  @include bp.motion {
+    transition: border-color v.$transition;
+  }
+}
