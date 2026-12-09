@@ -20,6 +20,7 @@
     "paths": {
       "@api": ["./src/api"],
       "@api/*": ["./src/api/*"],
+      "@models/*": ["./src/models/*"],
       "@store": ["./src/store"]
     },
 

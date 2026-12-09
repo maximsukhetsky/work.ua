@@ -40,6 +40,8 @@ pnpm test:watch   # Vitest in watch mode
 src/
   main.tsx            # entry point: init() mounts the app, imports styles/index.scss
   App.tsx             # root component
+  api/                # RTK Query endpoints only (injectEndpoints per domain)
+  models/             # all types: entities, API params and responses (@models/vacancy, @models/city)
   constants/
     common.ts         # constants shared across modules
     icons.tsx         # SVG icons as JSX element constants
