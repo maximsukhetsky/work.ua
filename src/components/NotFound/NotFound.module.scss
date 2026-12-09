@@ -1,0 +1,64 @@
+@use "sass:color";
+@use "styles/tokens/variables" as v;
+@use "styles/mixins/typography" as t;
+@use "styles/mixins/breakpoints" as bp;
+
+.not-found {
+  max-width: 640px;
+  margin-inline: auto;
+  padding: 40px 16px;
+  text-align: center;
+  background-color: v.$color-surface;
+  border: 1px solid v.$color-border;
+  border-radius: 12px;
+
+  @include bp.from(tablet) {
+    padding: 64px 40px;
+  }
+}
+
+.code {
+  @include t.text(72px, 80px, v.$font-weight-semibold);
+
+  color: v.$color-primary;
+
+  @include bp.from(tablet) {
+    @include t.text(96px, 104px);
+  }
+}
+
+.title {
+  @include t.heading;
+
+  padding-bottom: 8px;
+}
+
+.text {
+  @include t.body;
+
+  max-width: 460px;
+  margin-inline: auto;
+  padding-bottom: 12px;
+  color: v.$color-text-muted;
+}
+
+// Same look as the primary «Знайти» button in the filters
+.link {
+  @include t.body-strong;
+
+  display: inline-block;
+  padding: 11px 24px;
+  color: v.$color-surface;
+  background-color: v.$color-primary;
+  border-radius: 8px;
+
+  @include bp.hover {
+    &:hover {
+      background-color: color.adjust(v.$color-primary, $lightness: -8%);
+    }
+  }
+
+  @include bp.motion {
+    transition: background-color v.$transition;
+  }
+}
