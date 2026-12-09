@@ -1,0 +1,12 @@
+@use "styles/mixins/breakpoints" as bp;
+
+.layout {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding: 24px 16px;
+
+  @include bp.from(desktop) {
+    padding: 40px;
+  }
+}
