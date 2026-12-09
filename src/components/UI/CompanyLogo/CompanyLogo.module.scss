@@ -1,0 +1,24 @@
+@use "sass:list";
+@use "styles/tokens/variables" as v;
+
+.company-logo {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-weight: v.$font-weight-semibold;
+  line-height: 1;
+  color: v.$color-surface;
+  object-fit: cover;
+
+  &--muted {
+    opacity: 0.5;
+  }
+
+  @for $i from 1 through list.length(v.$logo-colors) {
+    &--color-#{$i - 1} {
+      background-color: list.nth(v.$logo-colors, $i);
+    }
+  }
+}
