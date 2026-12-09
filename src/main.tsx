@@ -2,6 +2,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { store } from "@store";
 import { Provider } from "react-redux";
+import { BrowserRouter } from "react-router";
 import { App } from "./App.tsx";
 import "./styles/index.scss";
 
@@ -15,7 +16,9 @@ const init = () => {
   createRoot(rootElement).render(
     <StrictMode>
       <Provider store={store}>
-        <App />
+        <BrowserRouter>
+          <App />
+        </BrowserRouter>
       </Provider>
     </StrictMode>,
   );
