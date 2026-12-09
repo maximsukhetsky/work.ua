@@ -20,10 +20,11 @@ The app opens at http://localhost:3000.
 
 ## Scripts
 
-| Command        | What it does                                                 |
-| -------------- | ------------------------------------------------------------ |
-| `pnpm dev`     | Dev server with HMR                                          |
-| `pnpm build`   | Type check and production build into `dist/`                 |
-| `pnpm preview` | Serve the production build locally                           |
-| `pnpm check`   | Type check, ESLint, stylelint and Prettier check (read-only) |
-| `pnpm fix`     | Autofix with ESLint and stylelint, then format with Prettier |
+| Command        | What it does                                                        |
+| -------------- | ------------------------------------------------------------------- |
+| `pnpm dev`     | Dev server with HMR                                                 |
+| `pnpm build`   | Type check and production build into `dist/`                        |
+| `pnpm preview` | Serve the production build locally                                  |
+| `pnpm check`   | Type check, ESLint, stylelint, Prettier check and tests (read-only) |
+| `pnpm test`    | Run tests once with Vitest                                          |
+| `pnpm fix`     | Autofix with ESLint and stylelint, then format with Prettier        |

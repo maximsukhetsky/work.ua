@@ -23,13 +23,15 @@ Deliverables: a public repo and a deployment (Vercel). The repo's README explain
 pnpm dev          # Vite dev server at http://localhost:3000
 pnpm build        # type check (tsc -b) + production build into dist/ (Vercel runs this)
 pnpm preview      # serve the production build from dist/
-pnpm check        # typecheck + ESLint + stylelint + Prettier check (read-only, used in CI)
+pnpm check        # typecheck + ESLint + stylelint + Prettier check + tests (read-only, used in CI)
 pnpm fix          # eslint --fix + stylelint --fix + prettier --write
 pnpm typecheck    # tsc -b, no build
 pnpm lint         # ESLint for TS/TSX/JS (does not check CSS/SCSS)
 pnpm lint:css     # stylelint for src/**/*.{css,scss}
 pnpm format       # Prettier --write
 pnpm format:check # Prettier --check
+pnpm test         # Vitest, single run
+pnpm test:watch   # Vitest in watch mode
 ```
 
 ## Architecture
