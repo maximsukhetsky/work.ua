@@ -153,7 +153,7 @@ Edge cases the UI has to handle: `logo`, `city` and `salary` can each be null; s
 - SVG icons live in `src/constants/icons.tsx` as JSX element constants, not components: `export const arrowSVG = (<svg>...</svg>);`.
 - Name icon constants in camelCase with an `SVG` suffix (`arrowSVG`, `closeSVG`), since they are elements, not components.
 - Every icon `<svg>` has `aria-hidden="true"`: icons are decorative, and the parent provides the accessible name (visible text or `aria-label`).
-- Render them as `{arrowSVG}`. Keep `viewBox` and the Figma `width`/`height` as the default size; resize in CSS.
+- Render them as `{arrowSVG}`. Keep `viewBox` and set `width="100%" height="100%"`, so the size is controlled from outside: every usage sets `width`/`height` on the icon in its module (e.g. 24px in one place, 32px in another).
 - When adding an icon from Figma: drop `xmlns`, empty `clip-path`/`<defs>` wrappers and hardcoded `id`s; rename attributes to camelCase (`fill-rule` → `fillRule`, `stroke-width` → `strokeWidth`); replace hardcoded `fill`/`stroke` colors with `currentColor`.
 - Color single-color icons through `color` on the parent. Use `& path { fill: ... }` from the parent's module only for multi-color icons or special states (e.g. the filled heart).
 

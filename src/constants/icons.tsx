@@ -1,7 +1,7 @@
 export const searchSVG = (
   <svg
-    width="24"
-    height="24"
+    width="100%"
+    height="100%"
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
@@ -17,8 +17,8 @@ export const searchSVG = (
 
 export const angleDownSVG = (
   <svg
-    width="24"
-    height="24"
+    width="100%"
+    height="100%"
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
@@ -33,8 +33,8 @@ export const angleDownSVG = (
 
 export const mapPinSVG = (
   <svg
-    width="16"
-    height="16"
+    width="100%"
+    height="100%"
     viewBox="0 0 16 16"
     fill="none"
     stroke="currentColor"
@@ -50,8 +50,8 @@ export const mapPinSVG = (
 
 export const arrowLeftSVG = (
   <svg
-    width="24"
-    height="24"
+    width="100%"
+    height="100%"
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
@@ -67,8 +67,8 @@ export const arrowLeftSVG = (
 
 export const arrowRightSVG = (
   <svg
-    width="24"
-    height="24"
+    width="100%"
+    height="100%"
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
@@ -85,8 +85,8 @@ export const arrowRightSVG = (
 // The filled state (favorite) is styled from the parent module: `& path { fill: currentColor }`.
 export const heartSVG = (
   <svg
-    width="24"
-    height="24"
+    width="100%"
+    height="100%"
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
