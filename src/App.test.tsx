@@ -1,11 +1,16 @@
 import { render, screen } from "@testing-library/react";
+import { MemoryRouter } from "react-router";
 import { describe, expect, it } from "vitest";
 import { App } from "./App";
 
 describe("App", () => {
   it("mounts and renders its content", () => {
-    render(<App />);
+    render(
+      <MemoryRouter>
+        <App />
+      </MemoryRouter>,
+    );
 
-    expect(screen.getByText("Work.ua vacancies")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Вакансії" })).toBeInTheDocument();
   });
 });
