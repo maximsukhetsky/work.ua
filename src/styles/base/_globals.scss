@@ -1,5 +1,6 @@
 @use "styles/tokens/variables" as v;
 @use "styles/mixins/typography" as t;
+@use "styles/mixins/breakpoints" as bp;
 
 @layer globals {
   body {
@@ -15,5 +16,16 @@
   :focus-visible {
     outline: 2px solid v.$color-link;
     outline-offset: 2px;
+
+    @include bp.motion {
+      animation: focus-ring-in v.$transition;
+    }
+  }
+
+  @keyframes focus-ring-in {
+    from {
+      outline-color: transparent;
+      outline-offset: 0;
+    }
   }
 }
