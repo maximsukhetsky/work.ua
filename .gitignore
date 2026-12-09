@@ -32,3 +32,6 @@ dist-ssr
 coverage
 .vercel
 stats.html
+
+# Claude Code personal settings
+.claude/settings.local.json
