@@ -14,19 +14,10 @@ interface SelectProps {
   options: readonly SelectOption[];
   value: string;
   onChange: (value: string) => void;
-  id?: string;
-  className?: string;
   "aria-label"?: string;
 }
 
-export const Select: FC<SelectProps> = ({
-  options,
-  value,
-  onChange,
-  id,
-  className,
-  "aria-label": ariaLabel,
-}) => {
+export const Select: FC<SelectProps> = ({ options, value, onChange, "aria-label": ariaLabel }) => {
   const rootRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const [isOpen, setIsOpen] = useState(false);
@@ -50,9 +41,8 @@ export const Select: FC<SelectProps> = ({
   useClickOutside(rootRef, handleClose, isOpen);
 
   return (
-    <div ref={rootRef} className={cn("select", { "select--open": isOpen }, className)}>
+    <div ref={rootRef} className={cn("select", { "select--open": isOpen })}>
       <Button
-        id={id}
         ref={triggerRef}
         className={cn("trigger")}
         aria-label={ariaLabel}

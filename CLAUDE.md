@@ -42,7 +42,7 @@ src/
                       # imports styles/index.scss
   App.tsx             # root component: Layout + Routes (paths from ROUTES)
   api/                # RTK Query endpoints only (injectEndpoints per domain)
-  store/              # Redux store: makeStore() factory, store, RootState
+  store/              # Redux store: makeStore() factory and store
   components/         # components in PascalCase group folders, one PascalCase folder each
     UI/               # reusable components: base ones at the root (UI/Button/Button.tsx + Button.module.scss),
                       # vacancy parts shared by several pages in UI/VacancyCommon/ (VacancyCommon/VacancyBadges/)
