@@ -1,15 +1,11 @@
 import type { FC, KeyboardEvent } from "react";
 import { useRef } from "react";
 import { Transition } from "@components/UI/Transition/Transition";
+import type { SelectOption } from "@models/select";
 import classNames from "classnames/bind";
 import styles from "./Dropdown.module.scss";
 
 const cn = classNames.bind(styles);
-
-export interface SelectOption {
-  value: string;
-  label: string;
-}
 
 interface DropdownProps {
   options: readonly SelectOption[];

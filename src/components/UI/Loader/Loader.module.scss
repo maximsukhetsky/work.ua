@@ -1,0 +1,65 @@
+@use "sass:math";
+@use "styles/tokens/variables" as v;
+@use "styles/mixins/breakpoints" as bp;
+
+// Must match DOTS_COUNT in Loader.tsx
+$dots-count: 8;
+$duration: 1.2s;
+
+.loader {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  color: v.$color-primary;
+}
+
+// Each dot fills the loader and is turned around its center;
+// the visible circle sits at its top edge
+.dot {
+  position: absolute;
+  inset: 0;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 20%;
+    height: 20%;
+    background-color: currentcolor;
+    border-radius: 50%;
+    transform: translateX(-50%);
+  }
+
+  @for $i from 1 through $dots-count {
+    &:nth-child(#{$i}) {
+      transform: rotate(math.div(360deg, $dots-count) * ($i - 1));
+    }
+  }
+
+  @include bp.motion {
+    &::before {
+      animation: loader-dot $duration ease-in-out infinite backwards;
+    }
+
+    @for $i from 1 through $dots-count {
+      &:nth-child(#{$i})::before {
+        animation-delay: math.div($duration, $dots-count) * ($i - 1);
+      }
+    }
+
+    @keyframes loader-dot {
+      0%,
+      70%,
+      100% {
+        opacity: 0;
+        scale: 0.4;
+      }
+
+      15% {
+        opacity: 1;
+        scale: 1;
+      }
+    }
+  }
+}

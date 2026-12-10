@@ -11,12 +11,12 @@
 }
 
 .trigger {
-  @include t.small;
+  @include t.body;
 
   width: 100%;
   gap: 8px;
   justify-content: space-between;
-  padding: 10px 12px 10px 16px;
+  padding: 9px 12px;
   color: v.$color-text;
   background-color: v.$color-surface;
   border: 1px solid v.$color-border;

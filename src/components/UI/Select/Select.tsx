@@ -3,8 +3,8 @@ import { useRef, useState } from "react";
 import { Button } from "@components/UI/Button/Button";
 import { angleDownSVG } from "@constants/icons";
 import { useClickOutside } from "@hooks/useClickOutside";
+import type { SelectOption } from "@models/select";
 import classNames from "classnames/bind";
-import type { SelectOption } from "./Dropdown/Dropdown";
 import { Dropdown } from "./Dropdown/Dropdown";
 import styles from "./Select.module.scss";
 
@@ -16,9 +16,17 @@ interface SelectProps {
   onChange: (value: string) => void;
   id?: string;
   className?: string;
+  "aria-label"?: string;
 }
 
-export const Select: FC<SelectProps> = ({ options, value, onChange, id, className }) => {
+export const Select: FC<SelectProps> = ({
+  options,
+  value,
+  onChange,
+  id,
+  className,
+  "aria-label": ariaLabel,
+}) => {
   const rootRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const [isOpen, setIsOpen] = useState(false);
@@ -47,6 +55,7 @@ export const Select: FC<SelectProps> = ({ options, value, onChange, id, classNam
         id={id}
         ref={triggerRef}
         className={cn("trigger")}
+        aria-label={ariaLabel}
         aria-expanded={isOpen}
         onClick={handleTriggerClick}
       >
