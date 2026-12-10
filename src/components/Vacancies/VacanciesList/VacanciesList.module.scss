@@ -26,3 +26,40 @@
     color: v.$color-hot-text;
   }
 }
+
+// Holds the previous page while the next one loads, with the loader on top of it
+.list {
+  position: relative;
+  padding-bottom: 24px;
+
+  &--loading {
+    // The previous page can't be opened or clicked while it is dimmed
+    pointer-events: none;
+
+    & > :not(.list-overlay) {
+      opacity: 0.5;
+    }
+  }
+
+  & > :not(.list-overlay) {
+    @include bp.motion {
+      transition: opacity v.$transition;
+    }
+  }
+}
+
+// Covers the whole list, so the sticky loader inside can travel along it
+.list-overlay {
+  position: absolute;
+  inset: 0;
+  padding-top: 120px;
+
+  // Nested to outrank `position: relative` from Loader.module.scss, whatever the CSS order.
+  // Sticks to the middle of the screen while the list is scrolled, never leaves the list
+  .list-loader {
+    position: sticky;
+    top: 50dvh;
+    margin-inline: auto;
+    translate: 0 -50%;
+  }
+}
