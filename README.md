@@ -1,10 +1,21 @@
 # Work.ua: vacancy search
 
-A take-home test assignment: a job-vacancy search app built from a Figma design (desktop and mobile). It has a vacancy list with search, filters and pagination, a vacancy detail page, and saving vacancies to favorites through the API.
+A take-home test assignment: a job-vacancy search app for desktop and mobile. It has a vacancy list with search, filters and pagination, a vacancy detail page, and saving vacancies to favorites through the API.
+
+**Production:** https://workua-eosin.vercel.app/
+
+## Features
+
+- Search by title or company name, filters by city, minimum salary and remote work.
+- Pagination, 10 vacancies per page.
+- Search, filters and the current page live in the URL, so a link opens the same list, and «До списку вакансій» on the detail page returns to it.
+- Vacancy detail page; an unknown id shows the not found page.
+- Saving to favorites from the list and the detail page, with an optimistic update.
+- Loading, error and empty states for every request; vacancies without a logo, city or salary; hot and closed vacancies.
 
 ## Tech stack
 
-React 19, TypeScript 6, Vite 8, Redux Toolkit + RTK Query, React Router 8, SCSS + CSS Modules.
+React 19, TypeScript 6, Vite 8, Redux Toolkit + RTK Query, React Router 8, SCSS + CSS Modules. Tests: Vitest, React Testing Library, user-event, MSW.
 
 ## Getting started
 
@@ -13,6 +24,12 @@ Requires Node 26 (`.nvmrc`) and pnpm 12.
 ```bash
 nvm use
 pnpm install
+cp .env.example .env.local
+```
+
+Set `API_BASE_URL` in `.env.local`. The URL has a personal access token in it, so it stays out of the repo. Then run:
+
+```bash
 pnpm dev
 ```
 
@@ -28,3 +45,145 @@ The app opens at http://localhost:3000.
 | `pnpm check`   | Type check, ESLint, stylelint, Prettier check and tests (read-only) |
 | `pnpm test`    | Run tests once with Vitest                                          |
 | `pnpm fix`     | Autofix with ESLint and stylelint, then format with Prettier        |
+
+## Architecture
+
+### Project structure
+
+```
+src/
+├── main.tsx                   # entry: Provider (store) + BrowserRouter + App, global styles
+├── App.tsx                    # Layout + routes: / → Vacancies, /vacancies/:id → VacancyDetails, * → NotFound
+├── api/                       # RTK Query only
+│   ├── index.ts               # baseApi: fetchBaseQuery with API_BASE_URL, "Vacancies" tag
+│   ├── vacancies.ts           # getVacancies, getVacancy, toggleFavorite (optimistic update + rollback)
+│   └── cities.ts              # getCities, cached once per session as ready Select options
+├── store/index.ts             # makeStore() and the app store
+├── components/
+│   ├── Vacancies/             # list page
+│   │   ├── Vacancies.tsx      # page: loaders, heading, form, list, pagination
+│   │   ├── useVacanciesPage.ts# URL ⇄ request: reads params, sets page and filters
+│   │   ├── searchParams.ts    # mappers: URL ⇄ form data, URL → API params
+│   │   ├── Heading/           # title with the vacancy count
+│   │   ├── SearchBarForm/     # search, city, salary from, remote; applies on «Знайти»
+│   │   │   └── SearchInput/
+│   │   └── VacanciesList/     # list with loading, error and empty states
+│   │       └── VacancyCard/   # card with a favorite button
+│   │           └── VacancyMeta/
+│   ├── VacancyDetails/        # detail page
+│   │   ├── VacancyDetails.tsx # page: id from the URL, not found, loading and error states
+│   │   ├── VacancyHeader/     # logo, title, company, badges, favorite button
+│   │   ├── VacancySummary/    # city, remote, salary, publish date
+│   │   └── VacancyDescription/
+│   ├── NotFound/              # 404 page
+│   └── UI/                    # reusable components, no business logic
+│       ├── Button/  Input/  Select/ (+ Dropdown/)  Checkbox/
+│       ├── Badge/  Tag/  CompanyLogo/  FavoriteButton/  BackLink/
+│       ├── Pagination/ (+ Control/, getPageRange.ts)
+│       ├── Loader/  PageLoader/  Message/  Transition/  Layout/
+│       └── VacancyCommon/     # vacancy parts shared by both pages
+│           ├── VacancyBadges/ # hot / closed
+│           └── VacancyTags/
+├── hooks/useClickOutside.ts
+├── utils/
+│   ├── vacancies.ts           # formatSalary, formatLocation
+│   └── common.ts              # parseInteger
+├── models/                    # types: vacancy, city, search form, shared (SelectOption)
+├── constants/
+│   ├── common.ts              # ROUTES, ALL_CITIES_OPTION
+│   └── icons.tsx              # SVG icons as JSX constants
+├── styles/
+│   ├── index.scss             # the only global entry: layer order + base partials
+│   ├── tokens/                # SCSS variables
+│   ├── mixins/                # breakpoints, typography
+│   └── base/                  # fonts, reset (@layer reset), globals (@layer globals)
+└── test/                      # Vitest setup, renderWithProviders, MSW server, fixtures
+```
+
+### Data flow
+
+```mermaid
+flowchart LR
+  URL["URL<br/>?q=&city=&salaryFrom=&remote=1&page="]
+  Form[SearchBarForm]
+  Hook[useVacanciesPage]
+  Cache[("RTK Query cache")]
+  API[(API)]
+  List[VacanciesList + Pagination]
+  Details[VacancyDetails]
+  Fav[FavoriteButton]
+
+  Form -- "«Знайти»: new filters, page dropped" --> URL
+  List -- "page change" --> URL
+  URL -- "searchParams mappers" --> Hook
+  Hook -- "getVacancies(params)" --> Cache
+  Cache <--> API
+  Cache --> List
+  Details -- "getVacancy(id)" --> Cache
+  Fav -- "toggleFavorite" --> Cache
+```
+
+- **Server data** lives only in the RTK Query cache; nothing from the API is copied into slices.
+- **Search, filters and the page** live in the URL, not in Redux. `searchParams.ts` converts between the URL, the form and the API params. Filters apply on «Знайти», and a new search drops `page`, so the list opens on page 1. A page past the last one redirects to the last page.
+- **Back to the list:** the card passes the list's search string in the link state, and «До списку вакансій» restores it.
+- **Detail page:** an invalid id is not requested and a 404 from the API both show the not found page.
+
+### Favorites
+
+The API has no list of favorites, so the state comes only from `isFavorite` on vacancy objects.
+
+```mermaid
+sequenceDiagram
+  participant UI as FavoriteButton
+  participant Cache as RTK Query cache
+  participant API
+
+  UI->>Cache: toggleFavorite({ id, isFavorite })
+  Cache->>Cache: patch every cached list and the detail page
+  Cache->>API: POST / DELETE /favorites/:id
+  alt 204
+    API-->>Cache: keep the patches
+  else error
+    API-->>Cache: undo the patches, refetch the lists
+  end
+```
+
+### Import rules
+
+```mermaid
+flowchart TD
+  Vacancies[components/Vacancies] --> Common[UI/VacancyCommon]
+  Details[components/VacancyDetails] --> Common
+  Vacancies --> UI[UI base components]
+  Details --> UI
+  Common --> UI
+  Vacancies -. "no imports" .- Details
+```
+
+Enforced by ESLint (`no-restricted-imports`): the two pages never import each other, `UI/` never imports pages, and base `UI/` components never import `UI/VacancyCommon/`. Other folders are imported only through aliases (`@api`, `@components/*`, `@utils/*`, …), never with `../`.
+
+### Styles
+
+SCSS Modules next to each component, mobile-first, with breakpoints at 768px (tablet) and 1280px (desktop). Global styles sit in the `reset` and `globals` cascade layers, so unlayered component modules always override them.
+
+## Tests
+
+`pnpm test` runs them; the network is mocked with MSW. Covered:
+
+- salary formatting and the mapping between the URL and the filters;
+- list loading, error and empty states, and the page reset on a filter change;
+- the optimistic favorite update in the list and detail caches, and the rollback on an API error;
+- vacancies without a logo, city or salary, hot and closed vacancies.
+
+## Code quality
+
+ESLint (type-checked), stylelint and Prettier; husky + lint-staged run them before each commit, and commitlint checks Conventional Commits. GitHub Actions runs `pnpm check` on every pull request.
+
+## Deliberately left out
+
+- **Keyboard support in the city select is minimal.** An option is chosen with a click or Enter, and the list closes on a click outside. There is no arrow-key navigation and no closing on Escape: the full listbox pattern is a separate piece of work, and the city list is short.
+- **Some states are missing from the design** (for example, the checked checkbox). These were styled at my own discretion.
+- **There is no separate tablet layout.** The design has only mobile and desktop frames, so from 768px the mobile layout uses the extra space, and the desktop layout starts at 1280px.
+- **Pagination has no ellipsis and uses buttons, not links.** It always shows 4 pages, as in the design; the page is kept in the URL.
+- **Requests are not cancelled on fast page switching.** RTK Query shows the data of the latest request anyway, and the previous list stays dimmed under the loader.
+- **The document title does not change on the detail page.** It was not in the requirements.
