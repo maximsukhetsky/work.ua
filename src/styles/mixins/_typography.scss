@@ -25,10 +25,6 @@
   @include text(28px, 34px, v.$font-weight-semibold);
 }
 
-@mixin title {
-  @include text(18px, 26px, v.$font-weight-semibold);
-}
-
 @mixin body {
   @include text(16px, 24px, v.$font-weight-regular);
 }

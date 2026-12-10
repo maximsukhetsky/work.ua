@@ -1,7 +1,7 @@
 import { baseApi } from "@api";
 import type { VacanciesParams, VacanciesResponse, Vacancy } from "@models/vacancy";
 
-export const vacanciesApi = baseApi.injectEndpoints({
+const vacanciesApi = baseApi.injectEndpoints({
   endpoints: (build) => ({
     // Params match the API query string as is; fetchBaseQuery drops undefined values.
     // Optional (| void), so the first page without filters is requested as useGetVacanciesQuery()
