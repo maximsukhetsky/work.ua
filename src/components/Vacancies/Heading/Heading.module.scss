@@ -1,0 +1,8 @@
+@use "styles/mixins/typography" as t;
+
+.heading {
+  @include t.heading;
+
+  color: #1f2c47;
+  padding-bottom: 24px;
+}

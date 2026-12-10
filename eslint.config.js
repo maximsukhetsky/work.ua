@@ -34,6 +34,11 @@ export default defineConfig([
       // Allows one-line handlers like onClick={() => onSelect(value)}; without it the autofix
       // wraps them in braces and Prettier spreads them over three lines
       "@typescript-eslint/no-confusing-void-expression": ["error", { ignoreArrowShorthand: true }],
+      // Allows || for string | null: an empty string should fall through too, as with null
+      "@typescript-eslint/prefer-nullish-coalescing": [
+        "error",
+        { ignorePrimitives: { string: true } },
+      ],
     },
   },
   {

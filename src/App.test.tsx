@@ -6,15 +6,17 @@ import { describe, expect, it } from "vitest";
 import { App } from "./App";
 
 describe("App", () => {
-  it("mounts and renders its content", () => {
+  // The vacancies page shows only the loader until its requests finish,
+  // so a page without requests is checked here
+  it("renders the not found page for an unknown path", () => {
     render(
       <Provider store={makeStore()}>
-        <MemoryRouter>
+        <MemoryRouter initialEntries={["/unknown"]}>
           <App />
         </MemoryRouter>
       </Provider>,
     );
 
-    expect(screen.getByRole("heading", { name: "Вакансії" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Сторінку не знайдено" })).toBeInTheDocument();
   });
 });
