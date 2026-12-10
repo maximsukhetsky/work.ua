@@ -7,8 +7,40 @@ export const vacanciesApi = baseApi.injectEndpoints({
     // Optional (| void), so the first page without filters is requested as useGetVacanciesQuery()
     getVacancies: build.query<VacanciesResponse, VacanciesParams | void>({
       query: (params) => ({ url: "vacancies", params: params ?? {} }),
+      providesTags: ["Vacancies"],
+    }),
+    // isFavorite is the new state: true saves the vacancy, false removes it
+    toggleFavorite: build.mutation<void, { id: number; isFavorite: boolean }>({
+      query: ({ id, isFavorite }) => ({
+        url: `favorites/${String(id)}`,
+        method: isFavorite ? "POST" : "DELETE",
+      }),
+      // Optimistic update: the heart changes at once in every cached list (any filters or page).
+      // lifecycle isn't destructured: getState is a method, and unbound-method rejects taking it out
+      onQueryStarted({ id, isFavorite }, lifecycle) {
+        const patches = vacanciesApi.util
+          .selectCachedArgsForQuery(lifecycle.getState(), "getVacancies")
+          .map((params) =>
+            lifecycle.dispatch(
+              vacanciesApi.util.updateQueryData("getVacancies", params, (draft) => {
+                const vacancy = draft.items.find((item) => item.id === id);
+
+                if (vacancy) {
+                  vacancy.isFavorite = isFavorite;
+                }
+              }),
+            ),
+          );
+
+        lifecycle.queryFulfilled.catch(() => {
+          // Skipped when a newer click has already changed the list, so it can't overwrite that click
+          patches.forEach((patch) => patch.undo({ ifUnchanged: true }));
+          // Refetches the lists, so the screen ends up with what the server has saved
+          lifecycle.dispatch(vacanciesApi.util.invalidateTags(["Vacancies"]));
+        });
+      },
     }),
   }),
 });
 
-export const { useGetVacanciesQuery } = vacanciesApi;
+export const { useGetVacanciesQuery, useToggleFavoriteMutation } = vacanciesApi;
