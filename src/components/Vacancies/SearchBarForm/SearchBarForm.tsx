@@ -27,10 +27,10 @@ const INITIAL_FORM_DATA: SearchFormData = {
 };
 
 interface SearchBarFormProps {
-  cityOptions: readonly SelectOption[];
+  cities: readonly SelectOption[];
 }
 
-export const SearchBarForm: FC<SearchBarFormProps> = ({ cityOptions }) => {
+export const SearchBarForm: FC<SearchBarFormProps> = ({ cities }) => {
   const [formData, setFormData] = useState(INITIAL_FORM_DATA);
 
   // One updater for every field: the value type is checked against the field
@@ -51,7 +51,7 @@ export const SearchBarForm: FC<SearchBarFormProps> = ({ cityOptions }) => {
       <Select
         value={formData.cityId}
         onChange={(cityId) => updateFormData("cityId", cityId)}
-        options={cityOptions}
+        options={cities}
         aria-label="Місто"
       />
       <Input

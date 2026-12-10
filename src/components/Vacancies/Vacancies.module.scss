@@ -1,13 +1,7 @@
-@use "styles/tokens/variables" as v;
-@use "styles/mixins/typography" as t;
-
-.title {
-  @include t.heading;
-
-  color: #1f2c47;
-  padding-bottom: 24px;
-}
-
-.loader {
-  margin-inline: auto;
+.page-loader {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: fixed;
+  inset: 0;
 }

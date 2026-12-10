@@ -1,0 +1,33 @@
+@use "styles/mixins/typography" as t;
+@use "styles/mixins/breakpoints" as bp;
+
+// Stacked on mobile, in one row on desktop
+.vacancy-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  @include bp.from(desktop) {
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
+  }
+}
+
+.location {
+  @include t.small;
+
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  & svg {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.salary {
+  @include t.body-strong;
+}

@@ -12,6 +12,7 @@ $remote-spacing: 26px;
 .search-bar-form {
   display: grid;
   gap: $gap;
+  padding-bottom: 24px;
 
   @include bp.from(desktop) {
     grid-template-columns: minmax(260px, 520px) repeat(2, 200px) auto 105px;
