@@ -48,12 +48,14 @@ export const SearchBarForm: FC<SearchBarFormProps> = ({ cities, initialFormData,
         type="number"
         inputMode="numeric"
         min={0}
+        name="salaryFrom"
         value={formData.salaryFrom}
         onChange={(event) => updateFormData("salaryFrom", event.target.value)}
         placeholder="Зарплата від"
         aria-label="Зарплата від"
       />
       <Checkbox
+        name="isRemote"
         checked={formData.isRemote}
         onChange={(event) => updateFormData("isRemote", event.target.checked)}
         className={cn("remote")}

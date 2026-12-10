@@ -32,6 +32,7 @@ export const SearchInput: FC<SearchInputProps> = ({ searchValue, handleSearchCha
       <Input
         ref={inputRef}
         type="search"
+        name="search"
         value={searchValue}
         onChange={handleChange}
         placeholder="Посада або компанія"
