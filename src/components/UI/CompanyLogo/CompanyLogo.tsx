@@ -39,7 +39,7 @@ export const CompanyLogo: FC<CompanyLogoProps> = ({ name, logo, isMuted = false,
 
   return (
     <div
-      className={cn(rootClassName, `company-logo--color-${String(getColorIndex(name))}`)}
+      className={cn(rootClassName, `company-logo--color-${getColorIndex(name)}`)}
       aria-hidden="true"
     >
       {name.trim().charAt(0).toUpperCase()}
