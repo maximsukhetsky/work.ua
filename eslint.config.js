@@ -39,6 +39,9 @@ export default defineConfig([
         "error",
         { ignorePrimitives: { string: true } },
       ],
+      // Allows numbers in template literals (`favorites/${id}`): ids are integers, and prices are
+      // formatted with Intl.NumberFormat; objects, null and undefined are still reported
+      "@typescript-eslint/restrict-template-expressions": ["error", { allowNumber: true }],
     },
   },
   {

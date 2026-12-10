@@ -12,7 +12,7 @@ export const vacanciesApi = baseApi.injectEndpoints({
     // isFavorite is the new state: true saves the vacancy, false removes it
     toggleFavorite: build.mutation<void, { id: number; isFavorite: boolean }>({
       query: ({ id, isFavorite }) => ({
-        url: `favorites/${String(id)}`,
+        url: `favorites/${id}`,
         method: isFavorite ? "POST" : "DELETE",
       }),
       // Optimistic update: the heart changes at once in every cached list (any filters or page).
