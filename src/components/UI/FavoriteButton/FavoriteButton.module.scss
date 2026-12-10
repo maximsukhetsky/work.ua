@@ -29,6 +29,11 @@
     width: 40px;
     min-height: 40px;
 
+    // The focus ring follows the round heart, not the square button
+    &:focus-visible {
+      border-radius: 50px;
+    }
+
     @include bp.hover {
       &:hover {
         color: v.$color-primary;
@@ -41,10 +46,10 @@
     @include t.body-strong;
 
     gap: 8px;
-    padding: 10px 24px;
+    padding: 10px 18px 10px 16px;
     background-color: v.$color-surface;
     border: 1px solid v.$color-border;
-    border-radius: 12px;
+    border-radius: 10px;
 
     @include bp.hover {
       &:hover {

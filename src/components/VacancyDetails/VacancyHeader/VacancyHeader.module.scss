@@ -1,0 +1,79 @@
+@use "styles/tokens/variables" as v;
+@use "styles/mixins/typography" as t;
+@use "styles/mixins/breakpoints" as bp;
+
+// The save button goes under the heading on mobile, to its right from tablet:
+// there is room for it next to the title
+.vacancy-header {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  @include bp.from(tablet) {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 20px;
+  }
+}
+
+.heading-row {
+  display: flex;
+  flex: 1;
+  align-items: flex-start;
+  gap: 16px;
+  min-width: 0;
+}
+
+.logo {
+  @include t.text(24px);
+
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+
+  @include bp.from(desktop) {
+    @include t.text(28px);
+
+    width: 72px;
+    height: 72px;
+  }
+}
+
+.heading {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+}
+
+.title {
+  @include t.text(22px, 28px, v.$font-weight-semibold);
+
+  color: v.$color-text;
+
+  &--closed {
+    color: v.$color-text-muted;
+  }
+
+  @include bp.from(desktop) {
+    @include t.heading;
+  }
+}
+
+.company {
+  @include t.text(15px, 22px);
+
+  color: v.$color-text-muted;
+
+  @include bp.from(desktop) {
+    @include t.text(16px, 22px);
+  }
+}
+
+.favorite {
+  @include bp.from(tablet) {
+    flex-shrink: 0;
+  }
+}

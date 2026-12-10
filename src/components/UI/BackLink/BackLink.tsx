@@ -24,14 +24,15 @@ const getListSearch = (state: unknown): string => {
 
 interface BackLinkProps {
   children: ReactNode;
+  className?: string;
 }
 
-export const BackLink: FC<BackLinkProps> = ({ children }) => {
+export const BackLink: FC<BackLinkProps> = ({ children, className }) => {
   const location = useLocation();
   const search = getListSearch(location.state);
 
   return (
-    <Link className={cn("back-link")} to={{ pathname: ROUTES.vacancies, search }}>
+    <Link className={cn("back-link", className)} to={{ pathname: ROUTES.vacancies, search }}>
       {arrowLeftSVG}
       {children}
     </Link>

@@ -2,8 +2,8 @@ import type { FC } from "react";
 import { useToggleFavoriteMutation } from "@api/vacancies";
 import { CompanyLogo } from "@components/UI/CompanyLogo/CompanyLogo";
 import { FavoriteButton } from "@components/UI/FavoriteButton/FavoriteButton";
-import { Tag } from "@components/UI/Tag/Tag";
 import { VacancyBadges } from "@components/UI/VacancyCommon/VacancyBadges/VacancyBadges";
+import { VacancyTags } from "@components/UI/VacancyCommon/VacancyTags/VacancyTags";
 import { ROUTES } from "@constants/common";
 import type { Vacancy } from "@models/vacancy";
 import classNames from "classnames/bind";
@@ -70,13 +70,7 @@ export const VacancyCard: FC<VacancyCardProps> = ({ vacancy }) => {
         aria-label={`Зберегти вакансію «${title}»`}
       />
       <VacancyMeta city={city} remote={remote} salary={salary} className={cn("meta")} />
-      {tags.length > 0 && (
-        <div className={cn("tags")}>
-          {tags.map((tag) => (
-            <Tag key={tag}>{tag}</Tag>
-          ))}
-        </div>
-      )}
+      <VacancyTags tags={tags} className={cn("tags")} />
       <time className={cn("date")} dateTime={publishedAt}>
         {formatPublishedAt(publishedAt)}
       </time>

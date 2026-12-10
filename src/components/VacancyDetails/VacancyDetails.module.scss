@@ -1,0 +1,32 @@
+@use "styles/tokens/variables" as v;
+@use "styles/mixins/breakpoints" as bp;
+
+.vacancy-details {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px;
+  background-color: v.$color-surface;
+  border: 1px solid v.$color-border;
+  border-radius: 20px;
+
+  @include bp.from(desktop) {
+    gap: 24px;
+    padding: 32px;
+    border-radius: 16px;
+  }
+
+  .divider {
+    height: 1px;
+    background-color: v.$color-divider;
+    border: 0;
+  }
+}
+
+.back-link {
+  margin-bottom: 16px;
+
+  @include bp.from(desktop) {
+    margin-bottom: 24px;
+  }
+}

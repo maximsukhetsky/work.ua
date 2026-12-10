@@ -1,0 +1,45 @@
+@use "styles/tokens/variables" as v;
+@use "styles/mixins/typography" as t;
+@use "styles/mixins/breakpoints" as bp;
+
+// Stacked on mobile, in one row on desktop
+.vacancy-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  @include bp.from(desktop) {
+    flex-direction: row;
+    gap: 48px;
+  }
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.label {
+  @include t.text(13px, 18px);
+
+  color: v.$color-text-muted;
+}
+
+.value {
+  @include t.body-strong;
+
+  color: v.$color-text;
+
+  &--location {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+
+    & svg {
+      flex-shrink: 0;
+      width: 16px;
+      height: 16px;
+    }
+  }
+}
