@@ -1,7 +1,7 @@
 import { baseApi } from "@api";
 import { ALL_CITIES_OPTION } from "@constants/common";
 import type { City } from "@models/city";
-import type { SelectOption } from "@models/select";
+import type { SelectOption } from "@models/common";
 
 export const citiesApi = baseApi.injectEndpoints({
   endpoints: (build) => ({

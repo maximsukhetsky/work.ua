@@ -3,7 +3,7 @@ import { useRef, useState } from "react";
 import { Button } from "@components/UI/Button/Button";
 import { angleDownSVG } from "@constants/icons";
 import { useClickOutside } from "@hooks/useClickOutside";
-import type { SelectOption } from "@models/select";
+import type { SelectOption } from "@models/common";
 import classNames from "classnames/bind";
 import { Dropdown } from "./Dropdown/Dropdown";
 import styles from "./Select.module.scss";
