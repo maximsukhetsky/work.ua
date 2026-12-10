@@ -1,0 +1,28 @@
+@use "styles/tokens/variables" as v;
+@use "styles/mixins/typography" as t;
+@use "styles/mixins/breakpoints" as bp;
+
+// Same as the page loader of the vacancies list
+.page-loader {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: fixed;
+  inset: 0;
+}
+
+// Same look as the error message of the vacancies list
+.message {
+  @include t.body;
+
+  padding: 40px 16px;
+  color: v.$color-hot-text;
+  text-align: center;
+  background-color: v.$color-surface;
+  border: 1px solid v.$color-border;
+  border-radius: 12px;
+
+  @include bp.from(tablet) {
+    padding: 64px 40px;
+  }
+}

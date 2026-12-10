@@ -1,5 +1,5 @@
 import { baseApi } from "@api";
-import type { VacanciesParams, VacanciesResponse } from "@models/vacancy";
+import type { VacanciesParams, VacanciesResponse, Vacancy } from "@models/vacancy";
 
 export const vacanciesApi = baseApi.injectEndpoints({
   endpoints: (build) => ({
@@ -8,6 +8,11 @@ export const vacanciesApi = baseApi.injectEndpoints({
     getVacancies: build.query<VacanciesResponse, VacanciesParams | void>({
       query: (params) => ({ url: "vacancies", params: params ?? {} }),
       providesTags: ["Vacancies"],
+    }),
+    // The same tag type with the id: invalidateTags(["Vacancies"]) refetches the details too
+    getVacancy: build.query<Vacancy, number>({
+      query: (id) => `vacancies/${id}`,
+      providesTags: (_result, _error, id) => [{ type: "Vacancies", id }],
     }),
     // isFavorite is the new state: true saves the vacancy, false removes it
     toggleFavorite: build.mutation<void, { id: number; isFavorite: boolean }>({
@@ -43,4 +48,4 @@ export const vacanciesApi = baseApi.injectEndpoints({
   }),
 });
 
-export const { useGetVacanciesQuery, useToggleFavoriteMutation } = vacanciesApi;
+export const { useGetVacanciesQuery, useGetVacancyQuery, useToggleFavoriteMutation } = vacanciesApi;
