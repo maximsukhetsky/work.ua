@@ -8,13 +8,12 @@ export const useVacanciesPage = () => {
   const params = searchParamsToVacanciesParams(searchParams);
 
   const { data, currentData, isLoading, isFetching, isError } = useGetVacanciesQuery(params);
-  const pagesCount = data?.pages ?? 1;
 
   // ?page=100 typed by hand while there are 4 pages; no results still have page 1.
   // Judged by the response itself (its page vs its pages), so it stays true after the redirect
   // until the last page arrives: the page loader covers the whole switch, with no empty list
-  const lastPage = Math.max(pagesCount);
-  const isPageOutOfRange = pagesCount > lastPage;
+  const lastPage = Math.max(data?.pages ?? 1, 1);
+  const isPageOutOfRange = (data?.page ?? 1) > lastPage;
 
   // Updater form keeps the other params (filters) in the URL
   const setPage = (page: number) => {
