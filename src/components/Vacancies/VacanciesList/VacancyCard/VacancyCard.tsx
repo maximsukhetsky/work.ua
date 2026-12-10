@@ -1,4 +1,5 @@
 import type { FC } from "react";
+import { useToggleFavoriteMutation } from "@api/vacancies";
 import { CompanyLogo } from "@components/UI/CompanyLogo/CompanyLogo";
 import { FavoriteButton } from "@components/UI/FavoriteButton/FavoriteButton";
 import { Tag } from "@components/UI/Tag/Tag";
@@ -18,9 +19,26 @@ interface VacancyCardProps {
 }
 
 export const VacancyCard: FC<VacancyCardProps> = ({ vacancy }) => {
+  const [toggleFavorite] = useToggleFavoriteMutation();
   const location = useLocation();
 
-  const { id, title, company, city, salary, remote, tags, publishedAt, isHot, isClosed } = vacancy;
+  const {
+    id,
+    title,
+    company,
+    city,
+    salary,
+    remote,
+    tags,
+    publishedAt,
+    isHot,
+    isClosed,
+    isFavorite,
+  } = vacancy;
+
+  const handleFavoriteToggle = () => {
+    void toggleFavorite({ id, isFavorite: !isFavorite });
+  };
 
   return (
     // The card is an item of the vacancies list (ul), so its root is li
@@ -45,10 +63,10 @@ export const VacancyCard: FC<VacancyCardProps> = ({ vacancy }) => {
         <VacancyBadges isHot={isHot} isClosed={isClosed} className={cn("badges")} />
       </div>
       <p className={cn("company")}>{company.name}</p>
-      {/* TODO: toggles the favorite through the API in the favorites step */}
       <FavoriteButton
         className={cn("favorite")}
         isFavorite={vacancy.isFavorite}
+        onClick={handleFavoriteToggle}
         aria-label={`Зберегти вакансію «${title}»`}
       />
       <VacancyMeta city={city} remote={remote} salary={salary} className={cn("meta")} />
