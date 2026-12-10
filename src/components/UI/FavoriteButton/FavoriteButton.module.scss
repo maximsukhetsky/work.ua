@@ -15,12 +15,14 @@
     height: 24px;
   }
 
-  // fill: none can't be animated, so the empty heart starts from a transparent fill
+  // The fill color is fixed and only its opacity is animated: Safari interpolates
+  // transparent → currentcolor through black while color changes at the same time
   & path {
-    fill: transparent;
+    fill: v.$color-primary;
+    fill-opacity: 0;
 
     @include bp.motion {
-      transition: fill v.$transition;
+      transition: fill-opacity v.$transition;
     }
   }
 
@@ -63,7 +65,7 @@
     color: v.$color-primary;
 
     & path {
-      fill: currentcolor;
+      fill-opacity: 1;
     }
   }
 
