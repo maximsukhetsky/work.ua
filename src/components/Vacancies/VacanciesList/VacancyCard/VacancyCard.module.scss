@@ -5,9 +5,8 @@
 $block-gap: 12px;
 $block-gap-desktop: 8px;
 
-// Grid instead of flex: on desktop the badges move next to the title and the date to the tags row.
-// The header items have fixed cells; the rest are placed in order. There is no row gap:
-// each block has its own top margin, so a missing block leaves no gap
+// Grid: on desktop the badges move next to the title and the date to the tags row.
+// No row gap: each block has its own top margin, so a missing block leaves no gap
 .vacancy-card {
   position: relative;
   display: grid;
@@ -18,9 +17,7 @@ $block-gap-desktop: 8px;
   border: 1px solid v.$color-border;
   border-radius: 20px;
 
-  // The link covers the card, so the focus ring is drawn around the whole card.
-  // Same look and motion as the global :focus-visible ring (focus-ring-in):
-  // a transparent ring at offset 0 fades in and moves out to 2px
+  // The focus ring of the stretched link, drawn like the global :focus-visible ring
   outline: 2px solid transparent;
   outline-offset: 0;
 

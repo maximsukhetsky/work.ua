@@ -41,7 +41,6 @@ export const VacancyCard: FC<VacancyCardProps> = ({ vacancy }) => {
   };
 
   return (
-    // The card is an item of the vacancies list (ul), so its root is li
     <li className={cn("vacancy-card")}>
       <CompanyLogo
         isMuted={isClosed}

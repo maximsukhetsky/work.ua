@@ -11,13 +11,16 @@ interface VacanciesListProps {
   vacancies: Vacancy[];
   isLoading: boolean;
   isError: boolean;
+  onRetry: () => void;
 }
 
-export const VacanciesList = ({ vacancies, isLoading, isError }: VacanciesListProps) => {
+export const VacanciesList = ({ vacancies, isLoading, isError, onRetry }: VacanciesListProps) => {
   const getContent = () => {
     if (isError) {
       return (
-        <Message isError>Не вдалося завантажити вакансії. Спробуйте оновити сторінку.</Message>
+        <Message isError onRetry={onRetry}>
+          Не вдалося завантажити вакансії.
+        </Message>
       );
     }
 

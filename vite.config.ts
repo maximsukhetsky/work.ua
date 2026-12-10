@@ -6,14 +6,12 @@ import { defineConfig, loadEnv } from "vite";
 // Must match API_BASE_URL in src/test/server.ts
 const TEST_API_BASE_URL = "https://api.test/";
 
-// https://vite.dev/config/
 export default defineConfig(({ mode }) => {
   // Load all .env vars (empty prefix), not only VITE_*, to read the unprefixed API_BASE_URL
   const env = loadEnv(mode, import.meta.dirname, "");
 
   return {
     plugins: [react()],
-    // Resolve the aliases from compilerOptions.paths in tsconfig.app.json
     resolve: { tsconfigPaths: true },
     // Expose only API_BASE_URL to the client, instead of widening envPrefix.
     // Tests get a fixed fake URL that MSW intercepts, so they need no .env (e.g. in CI)

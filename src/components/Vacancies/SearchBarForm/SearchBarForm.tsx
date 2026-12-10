@@ -22,7 +22,6 @@ interface SearchBarFormProps {
 export const SearchBarForm: FC<SearchBarFormProps> = ({ cities, initialFormData, onSubmit }) => {
   const [formData, setFormData] = useState(initialFormData);
 
-  // One updater for every field: the value type is checked against the field
   const updateFormData = <K extends keyof SearchFormData>(field: K, value: SearchFormData[K]) => {
     setFormData((prevFormData) => ({ ...prevFormData, [field]: value }));
   };

@@ -7,8 +7,6 @@ import {
   searchParamsToVacanciesParams,
 } from "./searchParams";
 
-// Ties the URL to the vacancies request: reads the params, requests the page,
-// changes the page and the filters
 export const useVacanciesPage = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const params = searchParamsToVacanciesParams(searchParams);
@@ -17,15 +15,13 @@ export const useVacanciesPage = () => {
   // The filters in the URL without page, in one normalized form
   const filtersKey = formDataToSearchParams(formData).toString();
 
-  const { data, currentData, isLoading, isFetching, isError } = useGetVacanciesQuery(params);
+  const { data, currentData, isLoading, isFetching, isError, refetch } =
+    useGetVacanciesQuery(params);
 
-  // ?page=100 typed by hand while there are 4 pages; no results still have page 1.
-  // Judged by the response itself (its page vs its pages), so it stays true after the redirect
-  // until the last page arrives: the page loader covers the whole switch, with no empty list
+  // ?page=100 with 4 pages. Judged by the response, so it stays true until the last page arrives
   const lastPage = Math.max(data?.pages ?? 1, 1);
   const isPageOutOfRange = (data?.page ?? 1) > lastPage;
 
-  // Updater form keeps the other params (filters) in the URL
   const setPage = (page: number) => {
     setSearchParams((prevSearchParams) => {
       prevSearchParams.set("page", String(page));
@@ -33,8 +29,7 @@ export const useVacanciesPage = () => {
     });
   };
 
-  // A new search replaces the whole URL, so page is dropped and the list opens on page 1.
-  // The same search changes nothing: no new history entry, no page reset
+  // A new search drops page; the same search adds no history entry
   const setFilters = (nextFormData: SearchFormData) => {
     const nextSearchParams = formDataToSearchParams(nextFormData);
 
@@ -43,7 +38,6 @@ export const useVacanciesPage = () => {
     }
   };
 
-  // The URL search with another page and the same other params (filters), for a redirect
   const getPageSearch = (page: number) => {
     const pageSearchParams = new URLSearchParams(searchParams);
     pageSearchParams.set("page", String(page));
@@ -52,7 +46,6 @@ export const useVacanciesPage = () => {
   };
 
   return {
-    // data keeps the previous response while another page loads
     data,
     page: params.page,
     formData,
@@ -60,11 +53,13 @@ export const useVacanciesPage = () => {
     lastPage,
     isLoading,
     isError,
-    // Another page or search is loading: the previous list stays dimmed,
-    // so the page height doesn't jump
+    // The previous list stays dimmed while the next one loads
     isListUpdating: isFetching && !currentData,
     isPageOutOfRange,
     setPage,
+    retry: () => {
+      void refetch();
+    },
     setFilters,
     getPageSearch,
   };

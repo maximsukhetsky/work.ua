@@ -20,7 +20,7 @@ export const VacancyDetails = () => {
   const vacancyId = parseInteger(id, 1);
 
   // A wrong id (/vacancies/abc) is not requested at all
-  const { data: vacancy, error, isLoading } = useGetVacancyQuery(vacancyId ?? skipToken);
+  const { data: vacancy, error, isFetching, refetch } = useGetVacancyQuery(vacancyId ?? skipToken);
   const [toggleFavorite] = useToggleFavoriteMutation();
 
   const isNotFound = !vacancyId || (error && "status" in error && error.status === 404);
@@ -29,13 +29,17 @@ export const VacancyDetails = () => {
     return <NotFound />;
   }
 
-  if (isLoading) {
+  if (isFetching && !vacancy) {
     return <PageLoader />;
   }
 
   const handleFavoriteToggle = () => {
     if (!vacancy) return;
     void toggleFavorite({ id: vacancy.id, isFavorite: !vacancy.isFavorite });
+  };
+
+  const handleRetry = () => {
+    void refetch();
   };
 
   return (
@@ -63,7 +67,9 @@ export const VacancyDetails = () => {
           <VacancyDescription description={vacancy.description} />
         </article>
       ) : (
-        <Message isError>Не вдалося завантажити вакансію. Спробуйте оновити сторінку.</Message>
+        <Message isError onRetry={handleRetry}>
+          Не вдалося завантажити вакансію.
+        </Message>
       )}
     </>
   );

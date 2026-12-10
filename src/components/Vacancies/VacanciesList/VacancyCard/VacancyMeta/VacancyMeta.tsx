@@ -15,7 +15,6 @@ interface VacancyMetaProps {
   className?: string;
 }
 
-// Location and salary of a vacancy; nothing when both are missing
 export const VacancyMeta: FC<VacancyMetaProps> = ({ city, remote, salary, className }) => {
   const place = formatLocation(city, remote);
   const salaryText = formatSalary(salary);

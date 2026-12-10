@@ -22,9 +22,7 @@ describe("Vacancies", () => {
 
     renderWithProviders(<Vacancies />);
 
-    expect(
-      await screen.findByText("Не вдалося завантажити вакансії. Спробуйте оновити сторінку."),
-    ).toBeInTheDocument();
+    expect(await screen.findByText("Не вдалося завантажити вакансії.")).toBeInTheDocument();
   });
 
   it("shows a message when nothing is found", async () => {

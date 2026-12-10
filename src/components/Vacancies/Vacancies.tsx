@@ -41,6 +41,7 @@ export const Vacancies = () => {
         vacancies={vacanciesPage.data?.items ?? []}
         isLoading={vacanciesPage.isListUpdating}
         isError={vacanciesPage.isError}
+        onRetry={vacanciesPage.retry}
       />
       {vacanciesPage.data && (
         <Pagination
