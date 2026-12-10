@@ -3,7 +3,7 @@ import { useToggleFavoriteMutation } from "@api/vacancies";
 import { CompanyLogo } from "@components/UI/CompanyLogo/CompanyLogo";
 import { FavoriteButton } from "@components/UI/FavoriteButton/FavoriteButton";
 import { Tag } from "@components/UI/Tag/Tag";
-import { VacancyBadges } from "@components/Vacancy/VacancyBadges/VacancyBadges";
+import { VacancyBadges } from "@components/UI/VacancyCommon/VacancyBadges/VacancyBadges";
 import { ROUTES } from "@constants/common";
 import type { Vacancy } from "@models/vacancy";
 import classNames from "classnames/bind";

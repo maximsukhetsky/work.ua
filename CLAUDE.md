@@ -44,11 +44,11 @@ src/
   api/                # RTK Query endpoints only (injectEndpoints per domain)
   store/              # Redux store: makeStore() factory, store, RootState
   components/         # components in PascalCase group folders, one PascalCase folder each
-    UI/               # base reusable components: UI/Button/Button.tsx + Button.module.scss
+    UI/               # reusable components: base ones at the root (UI/Button/Button.tsx + Button.module.scss),
+                      # vacancy parts shared by several pages in UI/VacancyCommon/ (VacancyCommon/VacancyBadges/)
     Vacancies/        # feature groups: the page sits directly in its folder (Vacancies/Vacancies.tsx),
     VacancyDetails/   # its parts later get their own folders next to it (Vacancies/VacancyCard/);
     NotFound/         # routes in App.tsx render the pages
-    Vacancy/          # vacancy parts shared by several pages (Vacancy/VacancyBadges/)
   hooks/              # shared hooks (useClickOutside)
   utils/              # shared pure helpers, grouped by entity (@utils/vacancies), generic ones in @utils/common
   models/             # all types: entities, API params and responses (@models/vacancy, @models/city)
@@ -62,6 +62,8 @@ src/
     base/             # global CSS partials, each in its cascade layer (reset, globals)
   test/               # test setup and renderWithProviders
 ```
+
+Import direction (enforced by `no-restricted-imports` in `eslint.config.js`): `Vacancies/` and `VacancyDetails/` never import each other; a part needed by both pages moves to `UI/VacancyCommon/`. `UI/` never imports pages, and base `UI/` components never import `UI/VacancyCommon/`.
 
 Routing: React Router in declarative mode (`BrowserRouter`, `Routes`, `Route` from `react-router`). `vercel.json` rewrites every path to `index.html`, so deep links like `/vacancies/1` work on the deployment.
 
