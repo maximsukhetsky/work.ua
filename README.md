@@ -52,52 +52,66 @@ The app opens at http://localhost:3000.
 
 ```
 src/
-├── main.tsx                   # entry: Provider (store) + BrowserRouter + App, global styles
-├── App.tsx                    # Layout + routes: / → Vacancies, /vacancies/:id → VacancyDetails, * → NotFound
-├── api/                       # RTK Query only
-│   ├── index.ts               # baseApi: fetchBaseQuery with API_BASE_URL, "Vacancies" tag
-│   ├── vacancies.ts           # getVacancies, getVacancy, toggleFavorite (optimistic update + rollback)
-│   └── cities.ts              # getCities, cached once per session as ready Select options
-├── store/index.ts             # makeStore() and the app store
+├── main.tsx                     # entry: Provider (store) + BrowserRouter + App, global styles
+├── App.tsx                      # Layout + routes: / → Vacancies, /vacancies/:id → VacancyDetails, * → NotFound
+├── api/                         # RTK Query only
+│   ├── index.ts                 # baseApi: fetchBaseQuery with API_BASE_URL, "Vacancies" tag
+│   ├── vacancies.ts             # getVacancies, getVacancy, toggleFavorite (optimistic update + rollback)
+│   └── cities.ts                # getCities, cached once per session as ready Select options
+├── store/index.ts               # makeStore() and the app store
 ├── components/
-│   ├── Vacancies/             # list page
-│   │   ├── Vacancies.tsx      # page: loaders, heading, form, list, pagination
-│   │   ├── useVacanciesPage.ts# URL ⇄ request: reads params, sets page and filters
-│   │   ├── searchParams.ts    # mappers: URL ⇄ form data, URL → API params
-│   │   ├── Heading/           # title with the vacancy count
-│   │   ├── SearchBarForm/     # search, city, salary from, remote; applies on «Знайти»
+│   ├── Vacancies/               # list page
+│   │   ├── Vacancies.tsx        # page: loaders, heading, form, list, pagination
+│   │   ├── useVacanciesPage.ts  # URL ⇄ request: reads params, sets page and filters
+│   │   ├── searchParams.ts      # mappers: URL ⇄ form data, URL → API params
+│   │   ├── Heading/             # title with the vacancy count
+│   │   ├── SearchBarForm/       # search, city, salary from, remote; applies on «Знайти»
 │   │   │   └── SearchInput/
-│   │   └── VacanciesList/     # list with loading, error and empty states
-│   │       └── VacancyCard/   # card with a favorite button
+│   │   └── VacanciesList/       # list with loading, error and empty states
+│   │       └── VacancyCard/     # card with a favorite button
 │   │           └── VacancyMeta/
-│   ├── VacancyDetails/        # detail page
-│   │   ├── VacancyDetails.tsx # page: id from the URL, not found, loading and error states
-│   │   ├── VacancyHeader/     # logo, title, company, badges, favorite button
-│   │   ├── VacancySummary/    # city, remote, salary, publish date
+│   ├── VacancyDetails/          # detail page
+│   │   ├── VacancyDetails.tsx   # page: id from the URL, not found, loading and error states
+│   │   ├── VacancyHeader/       # logo, title, company, badges, favorite button
+│   │   ├── VacancySummary/      # city, remote, salary, publish date
 │   │   └── VacancyDescription/
-│   ├── NotFound/              # 404 page
-│   └── UI/                    # reusable components, no business logic
-│       ├── Button/  Input/  Select/ (+ Dropdown/)  Checkbox/
-│       ├── Badge/  Tag/  CompanyLogo/  FavoriteButton/  BackLink/
-│       ├── Pagination/ (+ Control/, getPageRange.ts)
-│       ├── Loader/  PageLoader/  Message/  Transition/  Layout/
-│       └── VacancyCommon/     # vacancy parts shared by both pages
-│           ├── VacancyBadges/ # hot / closed
+│   ├── NotFound/                # 404 page
+│   └── UI/                      # reusable components, no business logic
+│       ├── Button/
+│       ├── Input/
+│       ├── Select/
+│       │   └── Dropdown/
+│       ├── Checkbox/
+│       ├── Badge/
+│       ├── Tag/
+│       ├── CompanyLogo/
+│       ├── FavoriteButton/
+│       ├── BackLink/
+│       ├── Pagination/
+│       │   ├── Control/
+│       │   └── getPageRange.ts
+│       ├── Loader/
+│       ├── PageLoader/
+│       ├── Message/
+│       ├── Transition/
+│       ├── Layout/
+│       └── VacancyCommon/       # vacancy parts shared by both pages
+│           ├── VacancyBadges/   # hot / closed
 │           └── VacancyTags/
 ├── hooks/useClickOutside.ts
 ├── utils/
-│   ├── vacancies.ts           # formatSalary, formatLocation
-│   └── common.ts              # parseInteger
-├── models/                    # types: vacancy, city, search form, shared (SelectOption)
+│   ├── vacancies.ts             # formatSalary, formatLocation
+│   └── common.ts                # parseInteger
+├── models/                      # types: vacancy, city, search form, shared (SelectOption)
 ├── constants/
-│   ├── common.ts              # ROUTES, ALL_CITIES_OPTION
-│   └── icons.tsx              # SVG icons as JSX constants
+│   ├── common.ts                # ROUTES, ALL_CITIES_OPTION
+│   └── icons.tsx                # SVG icons as JSX constants
 ├── styles/
-│   ├── index.scss             # the only global entry: layer order + base partials
-│   ├── tokens/                # SCSS variables
-│   ├── mixins/                # breakpoints, typography
-│   └── base/                  # fonts, reset (@layer reset), globals (@layer globals)
-└── test/                      # Vitest setup, renderWithProviders, MSW server, fixtures
+│   ├── index.scss               # the only global entry: layer order + base partials
+│   ├── tokens/                  # SCSS variables
+│   ├── mixins/                  # breakpoints, typography
+│   └── base/                    # fonts, reset (@layer reset), globals (@layer globals)
+└── test/                        # Vitest setup, renderWithProviders, MSW server, fixtures
 ```
 
 ### Data flow
