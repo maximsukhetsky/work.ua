@@ -48,8 +48,9 @@ src/
     Vacancies/        # feature groups: the page sits directly in its folder (Vacancies/Vacancies.tsx),
     VacancyDetails/   # its parts later get their own folders next to it (Vacancies/VacancyCard/);
     NotFound/         # routes in App.tsx render the pages
+    Vacancy/          # vacancy parts shared by several pages (Vacancy/VacancyBadges/)
   hooks/              # shared hooks (useClickOutside)
-  utils/              # shared pure helpers (@utils/parseInteger)
+  utils/              # shared pure helpers, grouped by entity (@utils/vacancies), generic ones in @utils/common
   models/             # all types: entities, API params and responses (@models/vacancy, @models/city)
   constants/
     common.ts         # constants shared across modules, incl. ROUTES (route paths)

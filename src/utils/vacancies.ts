@@ -1,3 +1,4 @@
+import type { City } from "@models/city";
 import type { Salary } from "@models/vacancy";
 
 const amountFormat = new Intl.NumberFormat("uk-UA");
@@ -19,4 +20,17 @@ export const formatSalary = (salary: Salary | null): string | null => {
   }
 
   return null;
+};
+
+// "Київ · Віддалено", "Київ", "Віддалено" or null when neither is known
+export const formatLocation = (city: City | null, remote: boolean) => {
+  if (city && remote) {
+    return `${city.name} · Віддалено`;
+  }
+
+  if (city) {
+    return city.name;
+  }
+
+  return remote ? "Віддалено" : null;
 };
