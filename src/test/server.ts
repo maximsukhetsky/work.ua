@@ -10,7 +10,6 @@ export const VACANCIES = [
   makeVacancy({ id: 2, title: "Продавець-консультант" }),
 ];
 
-// The default API: a test overrides a response with server.use(...)
 export const server = setupServer(
   http.get(`${API_BASE_URL}/vacancies`, () => HttpResponse.json(makeVacanciesResponse(VACANCIES))),
   http.get(`${API_BASE_URL}/vacancies/:id`, ({ params }) => {

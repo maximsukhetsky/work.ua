@@ -1,6 +1,5 @@
 import type { VacanciesResponse, Vacancy } from "@models/vacancy";
 
-// A complete vacancy; a test overrides only the fields it checks
 export const makeVacancy = (overrides: Partial<Vacancy> = {}): Vacancy => ({
   id: 1,
   title: "Frontend-розробник",

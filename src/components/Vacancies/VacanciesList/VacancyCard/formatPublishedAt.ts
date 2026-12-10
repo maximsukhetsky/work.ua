@@ -9,7 +9,6 @@ const YEAR = 365 * DAY;
 
 // "щойно", "5 хвилин тому", "2 години тому", "учора", "3 дні тому", "2 місяці тому"
 export const formatPublishedAt = (publishedAt: string, now = Date.now()): string => {
-  // How many seconds ago the vacancy was published
   const seconds = (now - Date.parse(publishedAt)) / 1000;
 
   // Intl formats a negative value as the past: -2 hours → "2 години тому"

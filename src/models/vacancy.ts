@@ -26,7 +26,6 @@ export interface Vacancy {
   isFavorite: boolean; // saved by the current token
 }
 
-// Query params of GET /vacancies, typed exactly as the API accepts them
 export interface VacanciesParams {
   q?: string;
   city?: number; // city id
@@ -35,7 +34,6 @@ export interface VacanciesParams {
   page?: number;
 }
 
-// Response of GET /vacancies
 export interface VacanciesResponse {
   items: Vacancy[];
   total: number;

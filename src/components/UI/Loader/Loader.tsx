@@ -14,7 +14,6 @@ interface LoaderProps {
 
 export const Loader: FC<LoaderProps> = ({ className }) => {
   return (
-    // Announced by screen readers while content loads
     <div className={cn("loader", className)} role="status" aria-label="Завантаження">
       {DOTS.map((dot) => (
         <div key={dot} className={cn("dot")} />

@@ -3,8 +3,7 @@ import type { VacanciesParams, VacanciesResponse, Vacancy } from "@models/vacanc
 
 const vacanciesApi = baseApi.injectEndpoints({
   endpoints: (build) => ({
-    // Params match the API query string as is; fetchBaseQuery drops undefined values.
-    // Optional (| void), so the first page without filters is requested as useGetVacanciesQuery()
+    // | void: the first page without filters is requested as useGetVacanciesQuery()
     getVacancies: build.query<VacanciesResponse, VacanciesParams | void>({
       query: (params) => ({ url: "vacancies", params: params ?? {} }),
       providesTags: ["Vacancies"],
@@ -20,8 +19,7 @@ const vacanciesApi = baseApi.injectEndpoints({
         url: `favorites/${id}`,
         method: isFavorite ? "POST" : "DELETE",
       }),
-      // Optimistic update: the heart changes at once in every cached list (any filters or page)
-      // and on the vacancy page; a vacancy that isn't cached is left as is.
+      // Optimistic update in every cached list and on the vacancy page.
       // lifecycle isn't destructured: getState is a method, and unbound-method rejects taking it out
       onQueryStarted({ id, isFavorite }, lifecycle) {
         const listPatches = vacanciesApi.util
@@ -49,7 +47,6 @@ const vacanciesApi = baseApi.injectEndpoints({
         lifecycle.queryFulfilled.catch(() => {
           // Skipped when a newer click has already changed the list, so it can't overwrite that click
           patches.forEach((patch) => patch.undo({ ifUnchanged: true }));
-          // Refetches the lists, so the screen ends up with what the server has saved
           lifecycle.dispatch(vacanciesApi.util.invalidateTags(["Vacancies"]));
         });
       },

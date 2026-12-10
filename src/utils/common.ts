@@ -1,5 +1,4 @@
-// URL values are typed by hand: a missing, non-numeric (NaN), fractional or too small number
-// is dropped (undefined), so it never reaches a request
+// Missing, non-numeric, fractional or below-min values become undefined
 export const parseInteger = (value: string | null | undefined, min: number) => {
   if (!value) {
     return undefined;

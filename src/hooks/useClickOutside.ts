@@ -7,7 +7,6 @@ export const useClickOutside = (
   onClickOutside: () => void,
   isEnabled = true,
 ) => {
-  // An Effect Event reads the latest onClickOutside without re-subscribing on every render
   const handlePointerDown = useEffectEvent((event: PointerEvent) => {
     if (event.target instanceof Node && !ref.current?.contains(event.target)) {
       onClickOutside();

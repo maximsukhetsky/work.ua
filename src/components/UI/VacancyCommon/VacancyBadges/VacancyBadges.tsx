@@ -12,7 +12,6 @@ interface VacancyBadgesProps {
   className?: string;
 }
 
-// Hot and closed badges; nothing when the vacancy is neither
 export const VacancyBadges: FC<VacancyBadgesProps> = ({ isHot, isClosed, size, className }) => {
   if (!isHot && !isClosed) {
     return null;

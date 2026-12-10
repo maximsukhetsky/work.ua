@@ -2,8 +2,7 @@ import type { SearchFormData } from "@models/searchForm";
 import type { VacanciesParams } from "@models/vacancy";
 import { parseInteger } from "@utils/common";
 
-// URL search params → GET /vacancies params. page is always set, so the list
-// and the pagination get one number to work with
+// URL → API params; page is always set
 export const searchParamsToVacanciesParams = (
   searchParams: URLSearchParams,
 ): VacanciesParams & { page: number } => {
@@ -18,8 +17,7 @@ export const searchParamsToVacanciesParams = (
   };
 };
 
-// URL → initial form values. Built from the parsed params, so the form shows exactly
-// what was searched: ?salaryFrom=abc leaves the field empty
+// Built from the parsed params: ?salaryFrom=abc leaves the field empty
 export const searchParamsToFormData = (searchParams: URLSearchParams): SearchFormData => {
   const { q, city, salaryFrom, remote } = searchParamsToVacanciesParams(searchParams);
 
@@ -31,8 +29,7 @@ export const searchParamsToFormData = (searchParams: URLSearchParams): SearchFor
   };
 };
 
-// Form → URL on submit: only filled fields get into the URL. page is left out,
-// so a new search always opens on the first page
+// Only filled fields; page is left out, so a new search opens on page 1
 export const formDataToSearchParams = (formData: SearchFormData) => {
   const searchParams = new URLSearchParams();
   const search = formData.search.trim();
