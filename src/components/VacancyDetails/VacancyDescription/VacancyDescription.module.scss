@@ -1,0 +1,26 @@
+@use "styles/tokens/variables" as v;
+@use "styles/mixins/typography" as t;
+@use "styles/mixins/breakpoints" as bp;
+
+.vacancy-description {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: v.$color-text;
+
+  @include bp.from(desktop) {
+    max-width: 760px;
+  }
+
+  .title {
+    @include t.text(20px, 28px, v.$font-weight-semibold);
+  }
+
+  .paragraph {
+    @include t.text(16px, 26px);
+
+    &:not(:last-of-type) {
+      padding-bottom: 12px;
+    }
+  }
+}

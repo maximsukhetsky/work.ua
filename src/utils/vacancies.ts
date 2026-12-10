@@ -2,6 +2,11 @@ import type { City } from "@models/city";
 import type { Salary } from "@models/vacancy";
 
 const amountFormat = new Intl.NumberFormat("uk-UA");
+const dateFormat = new Intl.DateTimeFormat("uk", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+});
 
 // "25 000 – 35 000 грн", "від 25 000 грн", "до 35 000 грн"; null when there is no salary
 export const formatSalary = (salary: Salary | null): string | null => {
@@ -33,4 +38,9 @@ export const formatLocation = (city: City | null, remote: boolean) => {
   }
 
   return remote ? "Віддалено" : null;
+};
+
+// "28 листопада 2026": Intl adds the year suffix ("2026 р."), the design shows the date without it
+export const formatPublishedDate = (publishedAt: string) => {
+  return dateFormat.format(new Date(publishedAt)).replace(" р.", "");
 };

@@ -156,10 +156,7 @@ $block-gap-desktop: 8px;
 }
 
 .tags {
-  display: flex;
-  flex-wrap: wrap;
   grid-column: 1 / -1;
-  gap: 8px;
 
   @include bp.from(desktop) {
     grid-column: 2;

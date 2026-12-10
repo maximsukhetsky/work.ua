@@ -20,10 +20,11 @@ export const vacanciesApi = baseApi.injectEndpoints({
         url: `favorites/${id}`,
         method: isFavorite ? "POST" : "DELETE",
       }),
-      // Optimistic update: the heart changes at once in every cached list (any filters or page).
+      // Optimistic update: the heart changes at once in every cached list (any filters or page)
+      // and on the vacancy page; a vacancy that isn't cached is left as is.
       // lifecycle isn't destructured: getState is a method, and unbound-method rejects taking it out
       onQueryStarted({ id, isFavorite }, lifecycle) {
-        const patches = vacanciesApi.util
+        const listPatches = vacanciesApi.util
           .selectCachedArgsForQuery(lifecycle.getState(), "getVacancies")
           .map((params) =>
             lifecycle.dispatch(
@@ -36,6 +37,14 @@ export const vacanciesApi = baseApi.injectEndpoints({
               }),
             ),
           );
+
+        const detailsPatch = lifecycle.dispatch(
+          vacanciesApi.util.updateQueryData("getVacancy", id, (draft) => {
+            draft.isFavorite = isFavorite;
+          }),
+        );
+
+        const patches = [...listPatches, detailsPatch];
 
         lifecycle.queryFulfilled.catch(() => {
           // Skipped when a newer click has already changed the list, so it can't overwrite that click

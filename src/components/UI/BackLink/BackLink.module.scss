@@ -10,6 +10,11 @@
   gap: 8px;
   color: v.$color-link;
 
+  // Rounded corners of the focus ring around the text
+  &:focus-visible {
+    border-radius: 4px;
+  }
+
   & svg {
     width: 20px;
     height: 20px;
