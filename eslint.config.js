@@ -37,6 +37,14 @@ export default defineConfig([
     },
   },
   {
+    // RTK Query types a query without an argument as void (build.query<Result, void>),
+    // so the hook is called without one; the rule reports any void in a call's type arguments
+    files: ["src/api/**/*.ts"],
+    rules: {
+      "@typescript-eslint/no-invalid-void-type": "off",
+    },
+  },
+  {
     files: ["**/*.{js,ts,tsx}"],
     plugins: { "simple-import-sort": simpleImportSort },
     rules: {
