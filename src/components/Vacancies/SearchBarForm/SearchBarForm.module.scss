@@ -1,0 +1,50 @@
+@use "styles/tokens/variables" as v;
+@use "styles/mixins/typography" as t;
+@use "styles/mixins/breakpoints" as bp;
+
+$gap: 12px;
+
+// From the field above and the button below, on mobile and tablet
+$remote-spacing: 26px;
+
+// Mobile and tablet: one column; desktop: one row,
+// column widths in order: search, city, salary, remote, submit
+.search-bar-form {
+  display: grid;
+  gap: $gap;
+
+  @include bp.from(desktop) {
+    grid-template-columns: minmax(260px, 520px) repeat(2, 200px) auto 105px;
+    gap: 16px;
+  }
+}
+
+// Grid gaps don't collapse with margins, so the margin adds up to the gap
+.remote {
+  margin-block: $remote-spacing - $gap;
+
+  // In the desktop row the checkbox is aligned by the grid, without extra spacing
+  @include bp.from(desktop) {
+    margin-block: 0;
+  }
+}
+
+.submit {
+  @include t.body;
+
+  font-weight: v.$font-weight-semibold;
+  padding: 10px 24px;
+  color: v.$color-surface;
+  background-color: v.$color-primary;
+  border-radius: 8px;
+
+  @include bp.motion {
+    transition: opacity v.$transition;
+  }
+
+  @include bp.hover {
+    &:hover {
+      opacity: 0.9;
+    }
+  }
+}

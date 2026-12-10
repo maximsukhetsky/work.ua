@@ -2,6 +2,7 @@
 @use "styles/mixins/breakpoints" as bp;
 
 .checkbox {
+  max-width: max-content;
   display: inline-flex;
   align-items: center;
   gap: 8px;

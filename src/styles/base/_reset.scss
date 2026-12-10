@@ -105,6 +105,17 @@
     resize: vertical;
   }
 
+  // The design has no spin buttons in number fields
+  input[type="number"] {
+    appearance: textfield;
+
+    &::-webkit-inner-spin-button,
+    &::-webkit-outer-spin-button {
+      margin: 0;
+      appearance: none;
+    }
+  }
+
   fieldset {
     min-width: 0;
     border: 0;

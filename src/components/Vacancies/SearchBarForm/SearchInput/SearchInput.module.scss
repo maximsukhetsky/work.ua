@@ -1,0 +1,63 @@
+@use "styles/tokens/variables" as v;
+@use "styles/mixins/breakpoints" as bp;
+
+// The clear icon is centered where the Select arrow is centered:
+// 25px from the outer edge (1px border + 12px padding + half of the 24px arrow)
+$clear-center-inset: 25px;
+$clear-icon-size: 18px;
+$clear-size: 40px;
+
+.search-input {
+  position: relative;
+  color: v.$color-text-muted;
+}
+
+.search-icon {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  display: flex;
+  width: 20px;
+  height: 20px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.input {
+  padding-right: $clear-center-inset + $clear-icon-size * 0.5 + 8px;
+  padding-left: 40px;
+
+  // The native clear button is replaced by .clear
+  &::-webkit-search-cancel-button {
+    appearance: none;
+  }
+}
+
+.clear {
+  position: absolute;
+  top: 50%;
+
+  // The button is larger than the icon for a comfortable tap target
+  right: $clear-center-inset - $clear-size * 0.5;
+  width: $clear-size;
+  height: $clear-size;
+  color: v.$color-text-muted;
+  border-radius: 50%;
+  transform: translateY(-50%);
+
+  & svg {
+    width: $clear-icon-size;
+    height: $clear-icon-size;
+    color: v.$color-text;
+  }
+
+  @include bp.hover {
+    &:hover {
+      color: v.$color-text;
+    }
+  }
+
+  @include bp.motion {
+    transition: color v.$transition;
+  }
+}

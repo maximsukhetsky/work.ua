@@ -1,5 +1,23 @@
-import type { FC } from "react";
+import { useGetCitiesQuery } from "@api/cities";
+import { Loader } from "@components/UI/Loader/Loader";
+import { ALL_CITIES_OPTION } from "@constants/common";
+import classNames from "classnames/bind";
+import { SearchBarForm } from "./SearchBarForm/SearchBarForm";
+import styles from "./Vacancies.module.scss";
 
-export const Vacancies: FC = () => {
-  return <h1>Вакансії</h1>;
+const cn = classNames.bind(styles);
+
+export const Vacancies = () => {
+  const { data: cityOptions = [ALL_CITIES_OPTION], isLoading } = useGetCitiesQuery();
+
+  return (
+    <>
+      <h1 className={cn("title")}>Вакансії</h1>
+      {isLoading ? (
+        <Loader className={cn("loader")} />
+      ) : (
+        <SearchBarForm cityOptions={cityOptions} />
+      )}
+    </>
+  );
 };
