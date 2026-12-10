@@ -1,11 +1,21 @@
 import { useGetVacanciesQuery } from "@api/vacancies";
+import type { SearchFormData } from "@models/searchForm";
 import { useSearchParams } from "react-router";
-import { searchParamsToVacanciesParams } from "./searchParamsToVacanciesParams";
+import {
+  formDataToSearchParams,
+  searchParamsToFormData,
+  searchParamsToVacanciesParams,
+} from "./searchParams";
 
-// Ties the URL to the vacancies request: reads the params, requests the page, changes it
+// Ties the URL to the vacancies request: reads the params, requests the page,
+// changes the page and the filters
 export const useVacanciesPage = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const params = searchParamsToVacanciesParams(searchParams);
+  const formData = searchParamsToFormData(searchParams);
+
+  // The filters in the URL without page, in one normalized form
+  const filtersKey = formDataToSearchParams(formData).toString();
 
   const { data, currentData, isLoading, isFetching, isError } = useGetVacanciesQuery(params);
 
@@ -23,6 +33,16 @@ export const useVacanciesPage = () => {
     });
   };
 
+  // A new search replaces the whole URL, so page is dropped and the list opens on page 1.
+  // The same search changes nothing: no new history entry, no page reset
+  const setFilters = (nextFormData: SearchFormData) => {
+    const nextSearchParams = formDataToSearchParams(nextFormData);
+
+    if (nextSearchParams.toString() !== filtersKey) {
+      setSearchParams(nextSearchParams);
+    }
+  };
+
   // The URL search with another page and the same other params (filters), for a redirect
   const getPageSearch = (page: number) => {
     const pageSearchParams = new URLSearchParams(searchParams);
@@ -35,13 +55,17 @@ export const useVacanciesPage = () => {
     // data keeps the previous response while another page loads
     data,
     page: params.page,
+    formData,
+    filtersKey,
     lastPage,
     isLoading,
     isError,
-    // Another page is loading: the previous one stays dimmed, so the page height doesn't jump
-    isPageSwitching: isFetching && !currentData,
+    // Another page or search is loading: the previous list stays dimmed,
+    // so the page height doesn't jump
+    isListUpdating: isFetching && !currentData,
     isPageOutOfRange,
     setPage,
+    setFilters,
     getPageSearch,
   };
 };

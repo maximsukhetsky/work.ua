@@ -4,6 +4,7 @@ import { Button } from "@components/UI/Button/Button";
 import { Checkbox } from "@components/UI/Checkbox/Checkbox";
 import { Input } from "@components/UI/Input/Input";
 import { Select } from "@components/UI/Select/Select";
+import type { SearchFormData } from "@models/searchForm";
 import type { SelectOption } from "@models/select";
 import classNames from "classnames/bind";
 import { SearchInput } from "./SearchInput/SearchInput";
@@ -11,27 +12,15 @@ import styles from "./SearchBarForm.module.scss";
 
 const cn = classNames.bind(styles);
 
-// Field names speak the UI language; the URL param names (q, city, remote) appear only in the mapper
-interface SearchFormData {
-  search: string;
-  cityId: string; // "" = all cities
-  salaryFrom: string;
-  isRemote: boolean;
-}
-
-const INITIAL_FORM_DATA: SearchFormData = {
-  search: "",
-  cityId: "",
-  salaryFrom: "",
-  isRemote: false,
-};
-
 interface SearchBarFormProps {
   cities: readonly SelectOption[];
+  initialFormData: SearchFormData;
+  onSubmit: (formData: SearchFormData) => void;
 }
 
-export const SearchBarForm: FC<SearchBarFormProps> = ({ cities }) => {
-  const [formData, setFormData] = useState(INITIAL_FORM_DATA);
+// Knows nothing about the URL or the API: gets the initial values and returns the filled ones
+export const SearchBarForm: FC<SearchBarFormProps> = ({ cities, initialFormData, onSubmit }) => {
+  const [formData, setFormData] = useState(initialFormData);
 
   // One updater for every field: the value type is checked against the field
   const updateFormData = <K extends keyof SearchFormData>(field: K, value: SearchFormData[K]) => {
@@ -40,6 +29,7 @@ export const SearchBarForm: FC<SearchBarFormProps> = ({ cities }) => {
 
   const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
+    onSubmit(formData);
   };
 
   return (

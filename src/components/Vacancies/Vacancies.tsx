@@ -24,7 +24,6 @@ export const Vacancies = () => {
   if (citiesQuery.isLoading || vacanciesPage.isLoading || vacanciesPage.isPageOutOfRange) {
     return (
       <div className={cn("page-loader")}>
-        {/* replace keeps the wrong page out of the browser history */}
         {vacanciesPage.isPageOutOfRange && (
           <Navigate replace to={{ search: vacanciesPage.getPageSearch(vacanciesPage.lastPage) }} />
         )}
@@ -36,10 +35,15 @@ export const Vacancies = () => {
   return (
     <>
       <Heading totalVacancies={vacanciesPage.data?.total ?? 0} />
-      <SearchBarForm cities={citiesQuery.data ?? [ALL_CITIES_OPTION]} />
+      <SearchBarForm
+        key={vacanciesPage.filtersKey}
+        cities={citiesQuery.data ?? [ALL_CITIES_OPTION]}
+        initialFormData={vacanciesPage.formData}
+        onSubmit={vacanciesPage.setFilters}
+      />
       <VacanciesList
         vacancies={vacanciesPage.data?.items ?? []}
-        isLoading={vacanciesPage.isPageSwitching}
+        isLoading={vacanciesPage.isListUpdating}
         isError={vacanciesPage.isError}
       />
       {vacanciesPage.data && (

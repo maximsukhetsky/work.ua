@@ -8,7 +8,7 @@ const cn = classNames.bind(styles);
 
 interface VacanciesListProps {
   vacancies: Vacancy[];
-  isLoading: boolean; // another page is loading: the current content is dimmed under the loader
+  isLoading: boolean;
   isError: boolean;
 }
 
