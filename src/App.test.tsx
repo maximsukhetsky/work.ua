@@ -1,8 +1,9 @@
+import { makeVacancy } from "@test/fixtures";
 import { renderWithProviders } from "@test/renderWithProviders";
 import { API_BASE_URL, server } from "@test/server";
 import { screen } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, onTestFinished, vi } from "vitest";
 import { App } from "./App";
 
 const CARD_FAVORITE_NAME = "Зберегти вакансію «Frontend-розробник»";
@@ -23,6 +24,32 @@ describe("App", () => {
     renderWithProviders(<App />, { route: "/unknown" });
 
     expect(screen.getByRole("heading", { name: "Сторінку не знайдено" })).toBeInTheDocument();
+  });
+
+  it("shows the error fallback instead of a crashed page and reloads on retry", async () => {
+    // An invalid date makes Intl.DateTimeFormat throw while the details page renders
+    server.use(
+      http.get(`${API_BASE_URL}/vacancies/:id`, () =>
+        HttpResponse.json(makeVacancy({ publishedAt: "invalid" })),
+      ),
+    );
+    // React logs the caught error; keep the test output clean
+    vi.spyOn(console, "error").mockImplementation(() => undefined);
+    const reload = vi.fn();
+    vi.stubGlobal("location", { reload });
+    // Runs even when an assertion fails, so the stubs don't leak into other tests
+    onTestFinished(() => {
+      vi.unstubAllGlobals();
+      vi.restoreAllMocks();
+    });
+
+    const { user } = renderWithProviders(<App />, { route: "/vacancies/1" });
+
+    expect(await screen.findByText(/Щось пішло не так/)).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Спробувати ще" }));
+
+    expect(reload).toHaveBeenCalledOnce();
   });
 
   it("saves the vacancy on the details page and in the cached list at once", async () => {
