@@ -12,6 +12,7 @@ A take-home test assignment: a job-vacancy search app for desktop and mobile. It
 - Vacancy detail page; an unknown id shows the not found page.
 - Saving to favorites from the list and the detail page, with an optimistic update.
 - Loading, error and empty states for every request; vacancies without a logo, city or salary; hot and closed vacancies.
+- An error boundary around the pages: a render error shows a message with a reload button instead of a blank screen, and going to another page resets it.
 
 ## Tech stack
 
@@ -53,7 +54,7 @@ The app opens at http://localhost:3000.
 ```
 src/
 ├── main.tsx                     # entry: Provider (store) + BrowserRouter + App, global styles
-├── App.tsx                      # Layout + routes: / → Vacancies, /vacancies/:id → VacancyDetails, * → NotFound
+├── App.tsx                      # Layout + ErrorBoundary + routes: / → Vacancies, /vacancies/:id → VacancyDetails, * → NotFound
 ├── api/                         # RTK Query only
 │   ├── index.ts                 # baseApi: fetchBaseQuery with API_BASE_URL, "Vacancies" tag
 │   ├── vacancies.ts             # getVacancies, getVacancy, toggleFavorite (optimistic update + rollback)
@@ -93,6 +94,7 @@ src/
 │       ├── Loader/
 │       ├── PageLoader/
 │       ├── Message/
+│       ├── ErrorBoundary/       # render errors: message + reload, reset on a path change
 │       ├── Transition/
 │       ├── Layout/
 │       └── VacancyCommon/       # vacancy parts shared by both pages
@@ -187,7 +189,8 @@ SCSS Modules next to each component, mobile-first, with breakpoints at 768px (ta
 - salary formatting and the mapping between the URL and the filters;
 - list loading, error and empty states, and the page reset on a filter change;
 - the optimistic favorite update in the list and detail caches, and the rollback on an API error;
-- vacancies without a logo, city or salary, hot and closed vacancies.
+- vacancies without a logo, city or salary, hot and closed vacancies;
+- the error boundary fallback on a render error, and the reload on retry.
 
 ## Code quality
 
@@ -201,3 +204,4 @@ ESLint (type-checked), stylelint and Prettier; husky + lint-staged run them befo
 - **Pagination has no ellipsis and uses buttons, not links.** It always shows 4 pages, as in the design; the page is kept in the URL.
 - **Requests are not cancelled on fast page switching.** RTK Query shows the data of the latest request anyway, and the previous list stays dimmed under the loader.
 - **The document title does not change on the detail page.** It was not in the requirements.
+- **Render errors are not sent anywhere.** There is no error reporting service, so the error boundary only shows a fallback; React itself logs caught errors to the console.
