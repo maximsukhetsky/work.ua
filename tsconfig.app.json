@@ -24,7 +24,8 @@
       "@constants/*": ["./src/constants/*"],
       "@hooks/*": ["./src/hooks/*"],
       "@models/*": ["./src/models/*"],
-      "@store": ["./src/store"]
+      "@store": ["./src/store"],
+      "@utils/*": ["./src/utils/*"]
     },
 
     /* Linting */

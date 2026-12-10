@@ -1,4 +1,5 @@
 import { Loader } from "@components/UI/Loader/Loader";
+import { Message } from "@components/UI/Message/Message";
 import type { Vacancy } from "@models/vacancy";
 import classNames from "classnames/bind";
 import { VacancyCard } from "./VacancyCard/VacancyCard";
@@ -16,14 +17,12 @@ export const VacanciesList = ({ vacancies, isLoading, isError }: VacanciesListPr
   const getContent = () => {
     if (isError) {
       return (
-        <p className={cn("message", "message--error")}>
-          Не вдалося завантажити вакансії. Спробуйте оновити сторінку.
-        </p>
+        <Message isError>Не вдалося завантажити вакансії. Спробуйте оновити сторінку.</Message>
       );
     }
 
     if (!vacancies.length) {
-      return <p className={cn("message")}>За вашим запитом вакансій не знайдено.</p>;
+      return <Message>За вашим запитом вакансій не знайдено.</Message>;
     }
 
     return (
