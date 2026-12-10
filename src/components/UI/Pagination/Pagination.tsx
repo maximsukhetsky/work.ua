@@ -24,6 +24,11 @@ export const Pagination: FC<PaginationProps> = ({ page, pages, onPageChange }) =
     onPageChange(page + 1);
   };
 
+  const handlePageClick = (pageNumber: number) => {
+    if (pageNumber === page) return;
+    onPageChange(pageNumber);
+  };
+
   return (
     <nav className={cn("pagination")} aria-label="Пагінація">
       <Control
@@ -37,7 +42,7 @@ export const Pagination: FC<PaginationProps> = ({ page, pages, onPageChange }) =
         <Control
           key={pageNumber}
           aria-current={pageNumber === page ? "page" : undefined}
-          onClick={() => onPageChange(pageNumber)}
+          onClick={() => handlePageClick(pageNumber)}
         >
           {pageNumber}
         </Control>
