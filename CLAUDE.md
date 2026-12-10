@@ -60,7 +60,7 @@ src/
     tokens/           # SCSS variables (no CSS output)
     mixins/           # SCSS mixins and functions (no CSS output)
     base/             # global CSS partials, each in its cascade layer (reset, globals)
-  test/               # test setup and renderWithProviders
+  test/               # test setup, renderWithProviders, MSW server (default API), fixtures (makeVacancy)
 ```
 
 Import direction (enforced by `no-restricted-imports` in `eslint.config.js`): `Vacancies/` and `VacancyDetails/` never import each other; a part needed by both pages moves to `UI/VacancyCommon/`. `UI/` never imports pages, and base `UI/` components never import `UI/VacancyCommon/`.
@@ -129,6 +129,7 @@ Edge cases the UI has to handle: `logo`, `city` and `salary` can each be null; s
 
 - Prettier owns formatting (`.prettierrc.json`: semicolons, double quotes, `printWidth: 100`); don't hand-format against it.
 - Import order is enforced by ESLint (`simple-import-sort`), not Prettier; run `pnpm fix` or save in the editor. Imports form one block without blank lines: other side-effect imports → `react` / `react-dom` → other packages → relative imports → styles always last: global stylesheets (`./styles/index.scss`), then `*.module.scss`.
+- Import from another folder only through an alias (`@api`, `@components/*`, `@constants/*`, `@hooks/*`, `@models/*`, `@store`, `@test/*`, `@utils/*`); `../` paths are banned by `no-restricted-imports`. `./` is fine for files in the same folder or below.
 - Import types with `import type`, e.g. `import type { ReactNode } from "react"`, not `React.ReactNode`. TypeScript enforces this through `verbatimModuleSyntax`.
 
 ### React
@@ -205,7 +206,7 @@ Edge cases the UI has to handle: `logo`, `city` and `salary` can each be null; s
 - Stack: Vitest (jsdom), React Testing Library, user-event, MSW for the network.
 - Tests live next to the code: `formatSalary.test.ts`, `VacancyCard.test.tsx`.
 - Test behavior, not implementation: query by role and text (`getByRole`, `getByText`), interact with `userEvent`, and never assert on class names, internal state or hook calls.
-- Mock the network with MSW handlers. Never mock RTK Query hooks or `fetch` directly.
+- Mock the network with MSW handlers: the default API lives in `src/test/server.ts`, a test overrides a response with `server.use(...)`. Tests run against a fixed fake `API_BASE_URL` (set for the `test` mode in `vite.config.ts`). Never mock RTK Query hooks or `fetch` directly.
 - Render components with `renderWithProviders` (store + router) from `src/test/`.
 - No snapshot tests.
 - Must cover:

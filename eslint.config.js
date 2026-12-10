@@ -17,6 +17,15 @@ const PAGE_IMPORTS = [
 const SHARED_PART_MESSAGE =
   "Pages don't import each other: move the shared part to UI/VacancyCommon.";
 
+// Every file gets this one: another folder is imported through an alias (@components, @test, ...)
+const PARENT_IMPORT = {
+  group: ["../*"],
+  message: "Import from another folder through an alias, e.g. @components/... or @test/...",
+};
+
+// no-restricted-imports with the parent-folder pattern plus the given ones
+const restrictImports = (...patterns) => ["error", { patterns: [PARENT_IMPORT, ...patterns] }];
+
 export default defineConfig([
   globalIgnores(["dist", "coverage"]),
   {
@@ -60,52 +69,52 @@ export default defineConfig([
       "@typescript-eslint/no-invalid-void-type": "off",
     },
   },
-  // Import direction: pages don't import each other, UI doesn't import pages, and base UI
-  // components don't import the vacancy ones. A part needed by both pages goes to UI/VacancyCommon.
-  // Each file gets one block: the rule's options of a later block replace, not extend, earlier ones
+  // Imports: no ../ paths anywhere; pages don't import each other, UI doesn't import pages, and
+  // base UI components don't import the vacancy ones. A part needed by both pages goes to
+  // UI/VacancyCommon. The rule's options of a later block replace, not extend, earlier ones,
+  // so every block is built with restrictImports and keeps the ../ pattern
+  {
+    files: ["src/**/*.{ts,tsx}"],
+    rules: { "no-restricted-imports": restrictImports() },
+  },
   {
     files: ["src/components/Vacancies/**"],
     rules: {
-      "no-restricted-imports": [
-        "error",
-        { patterns: [{ group: ["@components/VacancyDetails/*"], message: SHARED_PART_MESSAGE }] },
-      ],
+      "no-restricted-imports": restrictImports({
+        group: ["@components/VacancyDetails/*"],
+        message: SHARED_PART_MESSAGE,
+      }),
     },
   },
   {
     files: ["src/components/VacancyDetails/**"],
     rules: {
-      "no-restricted-imports": [
-        "error",
-        { patterns: [{ group: ["@components/Vacancies/*"], message: SHARED_PART_MESSAGE }] },
-      ],
+      "no-restricted-imports": restrictImports({
+        group: ["@components/Vacancies/*"],
+        message: SHARED_PART_MESSAGE,
+      }),
     },
   },
   {
     files: ["src/components/UI/VacancyCommon/**"],
     rules: {
-      "no-restricted-imports": [
-        "error",
-        { patterns: [{ group: PAGE_IMPORTS, message: "UI components don't import pages." }] },
-      ],
+      "no-restricted-imports": restrictImports({
+        group: PAGE_IMPORTS,
+        message: "UI components don't import pages.",
+      }),
     },
   },
   {
     files: ["src/components/UI/**"],
     ignores: ["src/components/UI/VacancyCommon/**"],
     rules: {
-      "no-restricted-imports": [
-        "error",
+      "no-restricted-imports": restrictImports(
+        { group: PAGE_IMPORTS, message: "UI components don't import pages." },
         {
-          patterns: [
-            { group: PAGE_IMPORTS, message: "UI components don't import pages." },
-            {
-              group: ["@components/UI/VacancyCommon/*"],
-              message: "Base UI components know nothing about vacancies.",
-            },
-          ],
+          group: ["@components/UI/VacancyCommon/*"],
+          message: "Base UI components know nothing about vacancies.",
         },
-      ],
+      ),
     },
   },
   {

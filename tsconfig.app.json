@@ -25,6 +25,7 @@
       "@hooks/*": ["./src/hooks/*"],
       "@models/*": ["./src/models/*"],
       "@store": ["./src/store"],
+      "@test/*": ["./src/test/*"],
       "@utils/*": ["./src/utils/*"]
     },
 

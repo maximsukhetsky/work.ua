@@ -3,6 +3,9 @@ import react from "@vitejs/plugin-react";
 import { resolve } from "node:path";
 import { defineConfig, loadEnv } from "vite";
 
+// Must match API_BASE_URL in src/test/server.ts
+const TEST_API_BASE_URL = "https://api.test/";
+
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
   // Load all .env vars (empty prefix), not only VITE_*, to read the unprefixed API_BASE_URL
@@ -12,9 +15,12 @@ export default defineConfig(({ mode }) => {
     plugins: [react()],
     // Resolve the aliases from compilerOptions.paths in tsconfig.app.json
     resolve: { tsconfigPaths: true },
-    // Expose only API_BASE_URL to the client, instead of widening envPrefix
+    // Expose only API_BASE_URL to the client, instead of widening envPrefix.
+    // Tests get a fixed fake URL that MSW intercepts, so they need no .env (e.g. in CI)
     define: {
-      "import.meta.env.API_BASE_URL": JSON.stringify(env.API_BASE_URL),
+      "import.meta.env.API_BASE_URL": JSON.stringify(
+        mode === "test" ? TEST_API_BASE_URL : env.API_BASE_URL,
+      ),
     },
     server: {
       port: 3000,
