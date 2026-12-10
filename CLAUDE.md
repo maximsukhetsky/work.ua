@@ -49,6 +49,7 @@ src/
     VacancyDetails/   # its parts later get their own folders next to it (Vacancies/VacancyCard/);
     NotFound/         # routes in App.tsx render the pages
   hooks/              # shared hooks (useClickOutside)
+  utils/              # shared pure helpers (@utils/parseInteger)
   models/             # all types: entities, API params and responses (@models/vacancy, @models/city)
   constants/
     common.ts         # constants shared across modules, incl. ROUTES (route paths)

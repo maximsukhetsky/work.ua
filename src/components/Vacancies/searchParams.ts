@@ -1,17 +1,6 @@
 import type { SearchFormData } from "@models/searchForm";
 import type { VacanciesParams } from "@models/vacancy";
-
-// The URL is typed by hand: a missing, non-numeric (NaN), fractional or too small number
-// is dropped (undefined), so it never reaches the request
-const parseInteger = (value: string | null, min: number) => {
-  if (!value) {
-    return undefined;
-  }
-
-  const number = Number(value);
-
-  return Number.isInteger(number) && number >= min ? number : undefined;
-};
+import { parseInteger } from "@utils/parseInteger";
 
 // URL search params → GET /vacancies params. page is always set, so the list
 // and the pagination get one number to work with
