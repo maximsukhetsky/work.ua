@@ -1,6 +1,6 @@
 import type { SearchFormData } from "@models/searchForm";
 import type { VacanciesParams } from "@models/vacancy";
-import { parseInteger } from "@utils/parseInteger";
+import { parseInteger } from "@utils/common";
 
 // URL search params → GET /vacancies params. page is always set, so the list
 // and the pagination get one number to work with

@@ -5,12 +5,11 @@ import { BackLink } from "@components/UI/BackLink/BackLink";
 import { Message } from "@components/UI/Message/Message";
 import { PageLoader } from "@components/UI/PageLoader/PageLoader";
 import { skipToken } from "@reduxjs/toolkit/query/react";
-import { parseInteger } from "@utils/parseInteger";
+import { parseInteger } from "@utils/common";
 import { useParams } from "react-router";
 
 export const VacancyDetails: FC = () => {
   const { id } = useParams();
-  // The id comes from the URL, so it can be anything: only a whole number ≥ 1 is a vacancy id
   const vacancyId = parseInteger(id, 1);
 
   // A wrong id (/vacancies/abc) is not requested at all

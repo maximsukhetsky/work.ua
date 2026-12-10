@@ -3,12 +3,12 @@ import { useToggleFavoriteMutation } from "@api/vacancies";
 import { CompanyLogo } from "@components/UI/CompanyLogo/CompanyLogo";
 import { FavoriteButton } from "@components/UI/FavoriteButton/FavoriteButton";
 import { Tag } from "@components/UI/Tag/Tag";
+import { VacancyBadges } from "@components/UI/VacancyCommon/VacancyBadges/VacancyBadges";
 import { ROUTES } from "@constants/common";
 import type { Vacancy } from "@models/vacancy";
 import classNames from "classnames/bind";
 import { generatePath, Link, useLocation } from "react-router";
 import { formatPublishedAt } from "./formatPublishedAt";
-import { VacancyBadges } from "./VacancyBadges/VacancyBadges";
 import { VacancyMeta } from "./VacancyMeta/VacancyMeta";
 import styles from "./VacancyCard.module.scss";
 
