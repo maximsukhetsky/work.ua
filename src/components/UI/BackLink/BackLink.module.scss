@@ -1,0 +1,28 @@
+@use "styles/tokens/variables" as v;
+@use "styles/mixins/typography" as t;
+@use "styles/mixins/breakpoints" as bp;
+
+.back-link {
+  @include t.body-strong;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: v.$color-link;
+
+  & svg {
+    width: 20px;
+    height: 20px;
+    color: v.$color-text;
+
+    @include bp.motion {
+      transition: transform v.$transition;
+    }
+  }
+
+  @include bp.hover {
+    &:hover svg {
+      transform: translateX(-3px);
+    }
+  }
+}
