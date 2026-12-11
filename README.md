@@ -196,6 +196,30 @@ SCSS Modules next to each component, mobile-first, with breakpoints at 768px (ta
 
 ESLint (type-checked), stylelint and Prettier; husky + lint-staged run them before each commit, and commitlint checks Conventional Commits. GitHub Actions runs `pnpm check` on every pull request.
 
+## Lighthouse
+
+Measured on the production deployment, the vacancy list, on December 11, 2026 (Lighthouse 13.7).
+
+|                | Mobile | Desktop |
+| -------------- | :----: | :-----: |
+| Performance    |  100   |   100   |
+| Accessibility  |  100   |   100   |
+| Best Practices |  100   |   100   |
+| SEO            |  100   |   100   |
+| LCP            | 0.9 s  |  0.2 s  |
+| CLS            |   0    |  0.011  |
+
+<p>
+  <img src="docs/lighthouse/mobile.webp" alt="Lighthouse, mobile: 100 in all four categories" width="49%" />
+  <img src="docs/lighthouse/desktop.webp" alt="Lighthouse, desktop: 100 in all four categories" width="49%" />
+</p>
+
+What helps the scores:
+
+- Inter is self-hosted as variable `woff2` split by `unicode-range`, with `font-display: swap`: a page downloads only the Cyrillic and Latin subsets it uses.
+- Hashed files in `/assets/` are served with `Cache-Control: immutable` (`vercel.json`), so repeat visits load them from the cache.
+- A meta description and a valid `robots.txt` for SEO.
+
 ## Deliberately left out
 
 - **Keyboard support in the city select is minimal.** An option is chosen with a click or Enter, and the list closes on a click outside. There is no arrow-key navigation and no closing on Escape: the full listbox pattern is a separate piece of work, and the city list is short.
