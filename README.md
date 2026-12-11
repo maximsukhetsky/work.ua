@@ -203,5 +203,5 @@ ESLint (type-checked), stylelint and Prettier; husky + lint-staged run them befo
 - **There is no separate tablet layout.** The design has only mobile and desktop frames, so from 768px the mobile layout uses the extra space, and the desktop layout starts at 1280px.
 - **Pagination has no ellipsis and uses buttons, not links.** It always shows 4 pages, as in the design; the page is kept in the URL.
 - **Requests are not cancelled on fast page switching.** RTK Query shows the data of the latest request anyway, and the previous list stays dimmed under the loader.
-- **The document title does not change on the detail page.** It was not in the requirements.
+- **The document title and meta description do not change on the detail page, and there is no sitemap.** Per-page SEO was not in the requirements, and the vacancies come from the API, so a sitemap would have to be generated on the server. `robots.txt` allows crawling the whole site.
 - **Render errors are not sent anywhere.** There is no error reporting service, so the error boundary only shows a fallback; React itself logs caught errors to the console.
