@@ -1,4 +1,4 @@
-import type { FC } from "react";
+import { memo } from "react";
 import { useToggleFavoriteMutation } from "@api/vacancies";
 import { CompanyLogo } from "@components/UI/CompanyLogo/CompanyLogo";
 import { FavoriteButton } from "@components/UI/FavoriteButton/FavoriteButton";
@@ -18,7 +18,7 @@ interface VacancyCardProps {
   vacancy: Vacancy;
 }
 
-export const VacancyCard: FC<VacancyCardProps> = ({ vacancy }) => {
+export const VacancyCard = memo<VacancyCardProps>(({ vacancy }) => {
   const [toggleFavorite] = useToggleFavoriteMutation();
   const location = useLocation();
 
@@ -75,4 +75,4 @@ export const VacancyCard: FC<VacancyCardProps> = ({ vacancy }) => {
       </time>
     </li>
   );
-};
+});
